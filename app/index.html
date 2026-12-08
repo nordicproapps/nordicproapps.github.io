@@ -5821,7 +5821,7 @@ async function fbLoad(){
  const fapp=A.initializeApp(FB_CONFIG);
  const auth=NATIVE?AU.initializeAuth(fapp,{persistence:AU.indexedDBLocalPersistence}):AU.getAuth(fapp);
  FB={A,AU,FS,auth,db:FS.getFirestore(fapp)};
- AU.onAuthStateChanged(auth,u=>{USER=u;try{if(u)localStorage.setItem("cad.acct","1");else localStorage.removeItem("cad.acct");}catch(e){}if(u&&document.getElementById("welcome"))closeWelcome("signed");acctBadge();if(u)syncPull().then(()=>{if(/^#?(account)?$/.test(location.hash)||location.hash==="")route();});else if(location.hash==="#account")route();});
+ AU.onAuthStateChanged(auth,u=>{USER=u;try{if(u)localStorage.setItem("cad.acct","1");else localStorage.removeItem("cad.acct");}catch(e){}if(u&&document.getElementById("welcome"))closeWelcome("signed");acctBadge();if(window.__applogin)return;if(u)syncPull().then(()=>{if(/^#?(account)?$/.test(location.hash)||location.hash==="")route();});else if(location.hash==="#account")route();});
  return FB;
 }
 function acctBadge(){
@@ -5859,20 +5859,76 @@ async function signIn(){
   // Android: try Google's Credential Manager first. On some phones/accounts it fails
   // ("[16] Account reauth failed", "activity is cancelled", "no credentials") –
   // then fall back to the classic Google Sign-In account picker.
-  const FA=plug("FirebaseAuthentication");let r;
+  // If both in-app methods fail, sign in through Chrome instead (signInViaBrowser).
+  const FA=plug("FirebaseAuthentication");let r=null;
   try{r=await FA.signInWithGoogle({useCredentialManager:true});}
-  catch(e){
-   const m=String((e&&(e.message||e.code))||e);
-   if(!/reauth|\[16\]|cancel|no ?credential|28433|28444|interrupted|unknown|provider/i.test(m))throw e;
-   console.warn("Credential Manager failed, using classic Google Sign-In:",m);
-   r=await FA.signInWithGoogle({useCredentialManager:false});
+  catch(e1){
+   console.warn("Credential Manager failed, trying classic Google Sign-In:",e1);
+   try{r=await FA.signInWithGoogle({useCredentialManager:false});}
+   catch(e2){
+    if(/12501|sign_in_cancelled/i.test(String((e2&&(e2.code||e2.message))||e2)))throw e2;
+    console.warn("Classic Google Sign-In failed, using the browser:",e2);
+   }
   }
-  if(!(r&&r.credential&&r.credential.idToken))throw new Error("no-id-token");
-  const cred=f.AU.GoogleAuthProvider.credential(r.credential.idToken);
+  let tok=r&&r.credential&&r.credential.idToken;
+  if(!tok)tok=await signInViaBrowser();
+  const cred=f.AU.GoogleAuthProvider.credential(tok);
   await f.AU.signInWithCredential(f.auth,cred);
  }else{
   await f.AU.signInWithPopup(f.auth,new f.AU.GoogleAuthProvider());
  }
+}
+
+/* ======================= BROWSER SIGN-IN FALLBACK =======================
+   Some Android phones/accounts cannot use Google sign-in inside an app
+   ("[16] Account reauth failed", DEVELOPER_ERROR …). Then the app opens
+   nordicproapps.github.io/app/?applogin=<state> in Chrome. The learner signs in with
+   Google there (as on the web version) and the page hands the Google ID token back
+   to the app through an Android intent that only se.cadstart.app can receive. */
+const APPLOGIN_TXT={
+ sv:{t:"Logga in för CADstart-appen",p:"Välj ditt Google-konto. Sedan går du tillbaka till appen.",b:"Tillbaka till appen",ok:"Klart! Tryck på knappen för att gå tillbaka till appen.",err:"Inloggningen misslyckades. Försök igen."},
+ en:{t:"Sign in for the CADstart app",p:"Choose your Google account. Then you go back to the app.",b:"Back to the app",ok:"Done! Tap the button to go back to the app.",err:"Sign-in failed. Please try again."},
+ ar:{t:"تسجيل الدخول لتطبيق CADstart",p:"اختر حساب Google الخاص بك، ثم تعود إلى التطبيق.",b:"العودة إلى التطبيق",ok:"تم! اضغط على الزر للعودة إلى التطبيق.",err:"فشل تسجيل الدخول. حاول مرة أخرى."}};
+function appLoginState(){try{const s=new URLSearchParams(location.search).get("applogin");return s&&/^[A-Za-z0-9_-]{16,80}$/.test(s)?s:null;}catch(e){return null;}}
+function appLoginPage(state){
+ window.__applogin=true;
+ const pl=new URLSearchParams(location.search).get("lang");if(pl&&LANGS[pl])lang=pl;
+ document.documentElement.lang=lang;document.documentElement.dir=LANGS[lang].dir;
+ try{document.getElementById("lang-flag").textContent=LANGS[lang].flag;document.getElementById("lang-code").textContent=LANGS[lang].code;}catch(e){}
+ const T2=APPLOGIN_TXT[lang]||APPLOGIN_TXT.en;
+ app.className="";
+ app.innerHTML=`<article class="sheet"><header class="lhead"><span class="eyebrow">CADstart</span><h1>${T2.t}</h1></header><div class="acctbox"><p>${T2.p}</p><div><button class="gbtn" id="al-in" type="button">${GLOGO}${U("signIn")}</button></div><p id="al-msg" class="muted" role="status"></p><div id="al-back"></div></div></article>`;
+ const bi=document.getElementById("al-in"),msg=document.getElementById("al-msg");
+ bi.onclick=async()=>{
+  bi.disabled=true;msg.textContent=U("welWait");
+  try{
+   const f=await fbLoad();
+   const res=await f.AU.signInWithPopup(f.auth,new f.AU.GoogleAuthProvider());
+   const c=f.AU.GoogleAuthProvider.credentialFromResult(res);const tok=c&&c.idToken;
+   if(!tok)throw new Error("no-id-token");
+   try{await f.AU.signOut(f.auth);}catch(e){}
+   const link="intent://auth?state="+encodeURIComponent(state)+"&id_token="+encodeURIComponent(tok)+"#Intent;scheme=cadstart;package=se.cadstart.app;end";
+   msg.textContent=T2.ok;
+   document.getElementById("al-back").innerHTML=`<a class="btn" href="${link}">${T2.b} ${arrow("next")}</a>`;
+   bi.hidden=true;
+   try{location.href=link;}catch(e){}
+  }catch(e){console.warn(e);bi.disabled=false;msg.textContent=isCancel(e)?"":T2.err;}
+ };
+}
+function signInViaBrowser(){
+ return new Promise(async(resolve,reject)=>{
+  const st=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,"0")).join("");
+  const hs=[];let timer=0,resumeTimer=0,done=false;
+  const finish=(err,tok)=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(resumeTimer);hs.forEach(h=>{try{h.remove();}catch(e){}});err?reject(err):resolve(tok);};
+  try{
+   const A=plug("App");
+   hs.push(await A.addListener("appUrlOpen",ev=>{try{const u=new URL(ev.url);if(u.protocol!=="cadstart:")return;const p=new URLSearchParams(u.search);if(p.get("state")!==st)return;clearTimeout(resumeTimer);const t=p.get("id_token");t?finish(null,t):finish(new Error("no-id-token"));try{plug("Browser").close();}catch(e){}}catch(e){}}));
+   // back in the app without finishing in Chrome = the learner cancelled
+   hs.push(await A.addListener("resume",()=>{clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>finish(Object.assign(new Error("cancelled"),{code:"cancelled"})),5000);}));
+  }catch(e){return finish(e);}
+  timer=setTimeout(()=>finish(Object.assign(new Error("cancelled"),{code:"cancelled"})),10*60*1000);
+  try{await plug("Browser").open({url:WEB_URL+"?applogin="+st+"&lang="+lang,toolbarColor:"#2C5A80"});}catch(e){finish(e);}
+ });
 }
 async function signOutNow(){
  if(!FB)return;
@@ -6791,8 +6847,8 @@ document.addEventListener("click",e=>{
  const b=e.target.closest(".shot-img");if(!b)return;
  const d=document.createElement("div");d.className="lightbox";d.setAttribute("role","dialog");
  d.innerHTML=`<img src="${b.querySelector("img").src}" alt="">`;document.body.appendChild(d);});
-route();
-maybeWelcome();
+const APPLOGIN=!NATIVE&&appLoginState();
+if(APPLOGIN)appLoginPage(APPLOGIN);else{route();maybeWelcome();}
 initNative();
 initAccount();
 </script>
