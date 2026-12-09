@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>CADstart – Learn AutoCAD 2D & 3D</title>
+<title>CADstart</title>
 <link rel="canonical" href="https://nordicproapps.github.io/app/">
 <link rel="icon" href="../icon.png">
 <meta name="description" content="CADstart – learn AutoCAD 2D and 3D from scratch: 30 lessons, quizzes, real AutoCAD screenshots, 200+ shortcuts and PDF downloads. Sign in with Google to continue on any device.">
@@ -276,6 +276,56 @@ p{margin:0}
 .about dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.about dt{color:var(--muted)}.about dd{margin:0}
 @media (prefers-reduced-motion:reduce){.pop,.shake,.gopt.good,.gcombo.on,.gtime.hurry strong{animation:none}}
 
+/* ---- new start page + lessons grid + certificate sheet (Dec 2026) ---- */
+main.nv{gap:14px;padding-block:16px 32px}
+.ihero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;color:#fff;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 55%,var(--hero-c))}
+.ihero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.ihero>*{position:relative;z-index:1}.ihero svg.iso{position:absolute;inset-inline-end:-6px;top:6px;width:150px;height:150px;opacity:.9;z-index:0}
+.ihero h1{font:800 clamp(1.6rem,6.5vw,2.2rem)/1.15 var(--f-display);margin:52px 0 8px;max-width:14ch;color:#fff}.ihero p{margin:0 0 14px;opacity:.92;max-width:34ch}
+.ichips{display:flex;flex-wrap:wrap;gap:6px}.ichips span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:600}
+.icont{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.icont small{display:block;color:var(--muted)}.icont b{font-size:1rem}.icont .go{margin-inline-start:auto;font-size:1.3rem;color:var(--accent)}.nvring{flex:none}
+.igo{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:18px;background:var(--accent);color:#fff;font:700 1.15rem var(--f-body);text-decoration:none;box-shadow:0 12px 26px -14px var(--accent)}
+.itrio{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.itrio>*{padding:13px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font:700 .92rem var(--f-body);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;cursor:pointer}
+.itrio>* span{font-size:1.4rem}.itrio small{color:var(--muted);font-weight:600}
+.itrio .isc{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;background:color-mix(in srgb,var(--accent) 10%,var(--paper));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.itrio .isc .k{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);color:#fff;font-size:1.3rem}.itrio .isc small{margin-inline-start:auto}
+.imods{display:flex;flex-wrap:wrap;gap:6px}.imods b{width:100%;font-size:.95rem;margin-bottom:2px}
+.imods a{font-size:.82rem;font-weight:600;padding:6px 10px;border-radius:999px;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--c) 22%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 60%,var(--line))}
+main.lv{gap:8px;padding-block:10px 16px}
+.lhd2{display:flex;align-items:center;gap:10px;padding:0 4px}.lhd2 h1{font:800 1.4rem var(--f-display);margin:0}.lhd2 .lpb{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.lhd2 .lpb i{display:block;height:100%;background:var(--ok)}.lhd2 small{color:var(--muted);font-weight:600;white-space:nowrap}
+.mscrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--accent);color:#fff;text-decoration:none}.mscrow .i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.2);font-size:1.2rem}.mscrow b{display:block}.mscrow small{display:block;opacity:.85;font-size:.75rem}.mscrow .go{margin-inline-start:auto;font-size:1.2rem}
+.bands{display:flex;flex-direction:column;gap:5px}
+.lband{border-radius:16px;padding:5px 6px 6px;background:color-mix(in srgb,var(--mc) 18%,var(--paper));border:1px solid color-mix(in srgb,var(--mc) 55%,var(--line))}
+.lbt{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;margin:0 3px 4px}.lbt i{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--mc);color:#fff;font-style:normal;font-size:.62rem}.lbt small{margin-inline-start:auto;font-weight:600;color:var(--muted)}
+.lbrow{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.ltile{position:relative;height:56px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;text-align:center;color:var(--ink);text-decoration:none;overflow:hidden}
+.ltile img{width:22px;height:22px;background:#fff;border-radius:6px;padding:2px}.ltile .ph{font-size:18px;line-height:1}
+.ltile .n{position:absolute;top:3px;inset-inline-start:5px;font:700 .6rem var(--f-mono);color:var(--muted)}
+.ltile .lb{font-size:.6rem;font-weight:600;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ltile.done{background:color-mix(in srgb,var(--ok) 10%,var(--paper));border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.ltile .ck{position:absolute;top:3px;inset-inline-end:4px;font-size:.58rem}.ltile.done .ck{width:14px;height:14px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.ltile.cur{border:2px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent);z-index:1}
+.ltile.lock{opacity:.55}.ltile.lock img{filter:grayscale(1)}
+.lfoot2{display:grid;grid-template-columns:2fr 1fr;gap:8px}.lfoot2>*{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;font:700 .95rem var(--f-body);text-decoration:none;cursor:pointer;border:0}
+.lfoot2 .fin{background:color-mix(in srgb,#c9a24a 16%,var(--paper));border:1px solid color-mix(in srgb,#c9a24a 55%,var(--line));color:var(--ink)}.lfoot2 .spr{background:linear-gradient(120deg,#E07A3F,#C2417A);color:#fff}
+#certsheet,#pdfgate{position:fixed;inset:0;z-index:70}
+.sheetbg{position:absolute;inset:0;background:rgba(10,15,20,.55);animation:welIn .2s ease both}
+.csheet{position:absolute;inset:auto 0 0 0;max-width:560px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.25);animation:sheetUp .25s ease both;max-height:92vh;overflow:auto}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto}
+.csheet .cx{position:absolute;top:10px;inset-inline-end:12px;border:0;background:transparent;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:6px}
+.chd{display:flex;gap:12px;align-items:center}.cic{flex:none;font-size:2.2rem;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:color-mix(in srgb,#c9a24a 22%,var(--paper))}.chd b{font:800 1.2rem var(--f-display);display:block}.chd small{color:var(--muted)}
+.csteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.csteps li{display:flex;gap:12px;align-items:flex-start}.csteps i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-style:normal;font-weight:800}
+.csteps li.on i{background:var(--accent);color:#fff}.csteps li.ok i{background:var(--ok);color:#fff}.csteps small{display:block;color:var(--muted)}
+.cmini{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin:5px 0 3px;width:200px;max-width:100%}.cmini span{display:block;height:100%;background:var(--ok)}
+.cprev{display:flex;justify-content:center}.cp{width:230px;padding:12px;border-radius:10px;background:#fbfcfd;border:3px double #c9a24a;text-align:center;color:#1d2730;display:flex;flex-direction:column;gap:2px;box-shadow:0 8px 20px -12px rgba(0,0,0,.4)}
+.cp span{font-size:.6rem;letter-spacing:.15em;color:#56408F;font-weight:700}.cp b{color:#2C5A80;font-size:1rem}.cp em{font-size:1.05rem;font-weight:700;font-style:normal;border-bottom:1px solid #c9a24a;margin:2px 20px}.cp small{color:#5b6872;font-size:.65rem}
+.cbtn{display:block;padding:15px;border-radius:16px;background:var(--accent);color:#fff;text-align:center;font:800 1.05rem var(--f-body);text-decoration:none;border:0;cursor:pointer;width:100%}
+.cno{padding:12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 1rem var(--f-body);cursor:pointer}
+.cnote{margin:0;text-align:center;font-size:.72rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.csheet,.sheetbg{animation:none}}
 @media (prefers-reduced-motion:reduce){.welcome,.welcome.out,.spin{animation:none}}
 .sccard{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--m2) 30%,var(--line));box-shadow:0 14px 34px -24px color-mix(in srgb,var(--m2) 80%,transparent)}
 .sccard .kb{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--m2),var(--m1));color:#fff;font:700 .95rem/1 var(--f-mono);direction:ltr}
@@ -5950,7 +6000,7 @@ const WEB_URL="https://nordicproapps.github.io/app/";
 const PRIVACY_URL="https://nordicproapps.github.io/privacy.html";
 function account(){
  app.className="";
- const crumbs=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("acct")}</span></div>`;
+ const crumbs=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("acct")}</span></div>`;
  let box;
  if(!acctAvailable())box=`<p>${U("acctNA")}</p><p class="muted">${U("acctWeb")} <a href="${WEB_URL}">${WEB_URL}</a></p>`;
  else if(!USER)box=`<p>${U("acctIntro")}</p><div><button class="gbtn" id="acct-in" type="button">${GLOGO}${U("signIn")}</button></div><p class="muted" id="acct-msg"></p>`;
@@ -6092,7 +6142,7 @@ function shortcuts(){
  const chips=SC_GROUPS.map((g,i)=>`<a href="#shortcuts" data-g="${g.id}" style="--c:${SC_COLORS[i]}">${esc(g[lang])}</a>`).join("");
  const groups=SC_GROUPS.map((g,i)=>`<section class="scgroup" id="g-${g.id}" style="--c:${SC_COLORS[i]}"><h2>${esc(g[lang])}<small>${g.rows.length}</small></h2>
   ${g.rows.map(r=>`<div class="scrow" data-s="${esc((r[0]+" "+r[1]+" "+scDesc(r)).toLowerCase())}"><span class="sckey">${scIcon(r[1])?`<span class="scico"><img src="${scIcon(r[1])}" alt="${esc(r[1])}" width="30" height="30" loading="lazy" decoding="async"></span>`:`<span class="scico blank" aria-hidden="true"></span>`}<span class="scalias${r[0]?"":" none"}" ${r[0]?"":`title="${esc(U("scNoAlias"))}"`}>${r[0]?esc(r[0]):"—"}</span></span><div class="scbody"><code>${esc(r[1])}</code><p>${esc(scDesc(r))}</p></div></div>`).join("")}</section>`).join("");
- app.innerHTML=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("scTitle")}</span></div>
+ app.innerHTML=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("scTitle")}</span></div>
  <article class="sheet" style="--accent:var(--m2)">
   <header class="lhead"><span class="eyebrow">AutoCAD 2D → 3D</span><h1>${U("scTitle")}</h1><p>${fill(U("scSub"),{n:SC_TOTAL})}</p>
    <div class="meta"><span>⌨ ${fill(U("scCount"),{n:SC_TOTAL})}</span><span>▦ ${SC_GROUPS.length}</span></div></header>
@@ -6140,7 +6190,7 @@ const modOf=n=>(MODULES.find(m=>n>=m.from&&n<=m.to)||MODULES[0]).id;
 function lesson(n){
  const l=L[n-1];if(!l)return home();
  app.className="mod-"+modOf(n);
- const crumbs=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("lesson")} ${n}</span></div>`;
+ const crumbs=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("lesson")} ${n}</span></div>`;
  if(!ready(l)){
   app.innerHTML=`${crumbs}<article class="sheet"><span class="eyebrow">${U("lesson")} ${n} · ${U("soon")}</span><h1>${esc(T(l.title))}</h1><div class="coming"><p>${U("soonText")}</p><p><strong>${esc(T(l.sum))}</strong></p></div></article>${ad()}${pager(n)}`;
   return;
@@ -6182,7 +6232,7 @@ function quiz(n){
  const l=L[n-1];if(!l||!ready(l)||!unlocked(n))return lesson(n);
  app.className="mod-"+modOf(n);
  const best=loadScores()[n],tot=l.quiz.length;
- app.innerHTML=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><a href="#lektion-${n}">${U("lesson")} ${n}</a><span class="muted">/</span><span class="muted">${U("quizTitle")}</span></div>
+ app.innerHTML=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><a href="#lektion-${n}">${U("lesson")} ${n}</a><span class="muted">/</span><span class="muted">${U("quizTitle")}</span></div>
  <article class="sheet">
   <header class="lhead"><span class="eyebrow">${U("quizTitle")} · ${U("lesson")} ${n}</span>
   <h1>${esc(T(l.title))}</h1>
@@ -6516,7 +6566,7 @@ function badgeCheck(quiet){
 function ring(p){const r=34,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" class="rbg"/><circle cx="40" cy="40" r="${r}" class="rfg" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}"/><text x="40" y="45" text-anchor="middle">${Math.round(p*100)}%</text></svg>`;}
 function badgesView(){
  app.className="";const defs=badgeDefs();
- app.innerHTML=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("badges")}</span></div>
+ app.innerHTML=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("badges")}</span></div>
  <article class="sheet"><header class="lhead"><span class="eyebrow">CADstart</span><h1>${U("badges")}</h1><p class="muted">${U("badgesSub")}</p></header>
  <div class="bgrid">${defs.map(b=>`<div class="badge${b[3]?" on":""}"><span class="bi">${b[3]?b[1]:"🔒"}</span><strong>${esc(b[2])}</strong>${b[3]?"":`<small>${U("locked2")}</small>`}</div>`).join("")}</div></article>`;
 }
@@ -6537,7 +6587,7 @@ function finalStart(){
 }
 function finalView(){
  app.className="";
- const crumbs=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("finalT")}</span></div>`;
+ const crumbs=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("finalT")}</span></div>`;
  if(doneCount()<30&&!teacher){app.innerHTML=crumbs+`<article class="sheet">${finalCard()}</article>`;return;}
  if(!FINAL){finalStart();return;}
  const F=FINAL,n=F.qs.length;
@@ -6597,7 +6647,7 @@ function drawCert(cv,name){
 }
 function certView(){
  app.className="";const fin=LS.get("cad.final",null);
- const crumbs=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("certTitle")}</span></div>`;
+ const crumbs=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("certTitle")}</span></div>`;
  if(!(fin&&fin.pass)){app.innerHTML=crumbs+`<article class="sheet">${finalCard()}</article>`;return;}
  const nm=LS.get("cad.certname","")||(USER&&USER.displayName)||"";
  app.innerHTML=crumbs+`<article class="sheet"><header class="lhead"><span class="eyebrow">🎓 CADstart</span><h1>${U("certTitle")}</h1></header>
@@ -6645,7 +6695,7 @@ function gamePool(){
 }
 function gameHome(){
  app.className="";GAME=null;const best=LS.get("cad.gameBest",0);
- app.innerHTML=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("gT")}</span></div>
+ app.innerHTML=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("gT")}</span></div>
  <article class="sheet game"><header class="ghead"><span class="gbig">⌨️</span><h1>${U("gT")}</h1><p class="muted">${U("gSub")}</p>${best?`<p class="gbest">🏆 ${fill(U("gBest"),{s:best})}</p>`:""}</header>
  <div class="gmodes"><button type="button" class="gmode" data-m="easy"><span>⚡</span><strong>${U("gEasy")}</strong><small>${U("gEasySub")}</small></button>
  <button type="button" class="gmode" data-m="pro"><span>⌨️</span><strong>${U("gPro")}</strong><small>${U("gProSub")}</small></button></div>
@@ -6747,7 +6797,7 @@ function deviceInfo(){const ua=navigator.userAgent||"";const m=ua.match(/Android
 function bugMail(){return mailto(U("bugSubj"),fill(U("bugBody"),{v:APP_VERSION||"?",l:lang,d:deviceInfo()}));}
 function aboutView(){
  app.className="";
- app.innerHTML=`<div class="crumbs"><a href="#">${U("all")}</a><span class="muted">/</span><span class="muted">${U("aboutT")}</span></div>
+ app.innerHTML=`<div class="crumbs"><a href="#lessons">${U("all")}</a><span class="muted">/</span><span class="muted">${U("aboutT")}</span></div>
  <article class="sheet about"><header class="lhead"><span class="eyebrow">CADstart</span><h1>${U("aboutT")}</h1></header>
  <p>${U("aboutTxt")}</p><p>${U("aboutBy")}</p>
  <dl><dt>${U("version")}</dt><dd>${esc(APP_VERSION||"—")}</dd><dt>${U("contact")}</dt><dd><a href="${mailto(U("fbSubj"))}">${CONTACT}</a></dd><dt>${U("website")}</dt><dd><a href="https://nordicproapps.github.io" target="_blank" rel="noopener">nordicproapps.github.io</a></dd></dl>
@@ -6799,7 +6849,7 @@ route=function(){
  else if(h==="certificate")certView();
  else if(h==="badges")badgesView();
  else if(h==="about")aboutView();
- else{_route();if(/^lektion-\d+$/.test(h)){markActive();markSeen(+h.split("-")[1]);track("lesson_open",{lesson:+h.split("-")[1]});}trackScreen(h.replace(/-\d+$/,"")||"home");return;}
+ else{_route();if(/^lektion-\d+$/.test(h)){markActive();if(unlocked(+h.split("-")[1]))markSeen(+h.split("-")[1]);track("lesson_open",{lesson:+h.split("-")[1]});}trackScreen(h.replace(/-\d+$/,"")||"home");return;}
  acctBadge();document.documentElement.lang=lang;document.documentElement.dir=LANGS[lang].dir;
  document.getElementById("lang-flag").textContent=LANGS[lang].flag;document.getElementById("lang-code").textContent=LANGS[lang].code;
  document.querySelectorAll("#lang-menu button").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===lang));document.getElementById("foot").textContent=U("foot");
@@ -6815,6 +6865,127 @@ route=function(){
  const rc=remCfg();if(rc.on)remApply(rc,false);
  if(location.hash===""||location.hash==="#")route();
 })();
+
+/* ======================= NEW START PAGE + LESSONS GRID (Dec 2026) =======================
+   Start page: intro, "continue where you left off", big "Go to lessons" button, AutoCAD shortcuts,
+   Shortcut Sprint and the certificate. Lessons page (#lessons): AutoCAD shortcuts on top, then one
+   coloured row per module with all 30 lessons on one phone screen; certificate + sprint below.
+   Certificate: a bottom sheet with the three steps. Any PDF download: a short rewarded video first (Android). */
+const NV={
+ sv:{h:"Lär dig AutoCAD<br>2D och 3D",p:"Från ditt första klick till färdiga 3D-modeller – steg för steg, gratis.",c:["30 lektioner","Quiz och PDF","Kursintyg"],cont:"Fortsätt där du slutade",start:"Börja här",go:"Gå till lektionerna",sc:"AutoCAD-kortkommandon",scs:"200+ med ikoner",game:"Kortkommando-sprint",cert:"Slutprov och kursintyg",learn:"Det här lär du dig",lt:"Lektioner",prog:"{d} av 30 klara",certB:"Kursintyg",sprint:"Sprint",
+  ct:"Ditt kursintyg i AutoCAD",cs:"Visa att du har gått igenom hela kursen",s1:"Öppna alla 30 lektioner",s1p:"Du har öppnat {d} av 30",s2:"Klara slutprovet",s2p:"20 frågor från hela kursen – minst 80 % rätt",s3:"Hämta ditt intyg",s3p:"Med ditt namn och datum – som PDF eller bild att dela",cpt:"Kursintyg",cex:"Georges Khoury",cgoL:"Fortsätt med lektion {n}",cgoF:"Starta slutprovet",cgoC:"Visa mitt kursintyg",cnote:"Ett kursintyg från Nordicpro Apps. Inte en officiell certifiering.",close:"Stäng",
+  pdfT:"Ladda ner PDF",pdfP:"Titta på en kort video så laddas PDF:en ner direkt. Det hjälper oss att hålla CADstart gratis.",pdfGo:"▶ Titta och ladda ner",pdfNo:"Avbryt",pdfDone:"Titta klart på videon för att ladda ner PDF:en."},
+ en:{h:"Learn AutoCAD<br>2D and 3D",p:"From your first click to finished 3D models – step by step, for free.",c:["30 lessons","Quizzes and PDF","Certificate"],cont:"Continue where you left off",start:"Start here",go:"Go to the lessons",sc:"AutoCAD shortcuts",scs:"200+ with icons",game:"Shortcut Sprint",cert:"Final test and certificate",learn:"What you will learn",lt:"Lessons",prog:"{d} of 30 done",certB:"Certificate",sprint:"Sprint",
+  ct:"Your AutoCAD certificate",cs:"Show that you have completed the whole course",s1:"Open all 30 lessons",s1p:"You have opened {d} of 30",s2:"Pass the final test",s2p:"20 questions from the whole course – at least 80%",s3:"Get your certificate",s3p:"With your name and the date – as a PDF or an image to share",cpt:"Certificate of Completion",cex:"Georges Khoury",cgoL:"Continue with lesson {n}",cgoF:"Start the final test",cgoC:"Show my certificate",cnote:"A certificate of completion from Nordicpro Apps. Not an official certification.",close:"Close",
+  pdfT:"Download PDF",pdfP:"Watch a short video and the PDF downloads right away. It helps us keep CADstart free.",pdfGo:"▶ Watch and download",pdfNo:"Cancel",pdfDone:"Watch the whole video to download the PDF."},
+ ar:{h:"تعلّم أوتوكاد<br>ثنائي وثلاثي الأبعاد",p:"من أول نقرة حتى نماذج ثلاثية الأبعاد كاملة – خطوة بخطوة ومجانًا.",c:["30 درسًا","اختبارات وPDF","شهادة إتمام"],cont:"تابع من حيث توقفت",start:"ابدأ من هنا",go:"اذهب إلى الدروس",sc:"اختصارات أوتوكاد",scs:"أكثر من 200 مع أيقوناتها",game:"سباق الاختصارات",cert:"الاختبار النهائي والشهادة",learn:"ماذا ستتعلّم",lt:"الدروس",prog:"أنهيت {d} من 30",certB:"الشهادة",sprint:"السباق",
+  ct:"شهادة إتمام أوتوكاد",cs:"أثبت أنك أنهيت الدورة كاملة",s1:"افتح الدروس الثلاثين",s1p:"فتحت {d} من 30",s2:"انجح في الاختبار النهائي",s2p:"20 سؤالًا من الدورة كلها – 80% على الأقل",s3:"احصل على شهادتك",s3p:"باسمك والتاريخ – PDF أو صورة للمشاركة",cpt:"شهادة إتمام دورة",cex:"جورج خوري",cgoL:"تابع الدرس {n}",cgoF:"ابدأ الاختبار النهائي",cgoC:"اعرض شهادتي",cnote:"شهادة إتمام من Nordicpro Apps، وليست شهادة رسمية.",close:"إغلاق",
+  pdfT:"تنزيل PDF",pdfP:"شاهد فيديو قصيرًا ويُنزَّل ملف PDF مباشرة. هذا يساعدنا على إبقاء CADstart مجانيًا.",pdfGo:"▶ شاهد ونزّل",pdfNo:"إلغاء",pdfDone:"شاهد الفيديو حتى النهاية لتنزيل ملف PDF."}};
+const N=k=>(NV[lang]||NV.en)[k];
+const SHORT={
+ sv:["Välkommen","Navigera","Kommandon","Koordinater","Ritstöd","Snäpp","Cirklar","Polylinjer","Markera","Flytta","Trimma","Offset","Spegla","Array","Lager","Linjetyp","Text","Mått","Skraffering","Block","Layout","Utskrift","3D intro","UCS","Solider","Extrudera","Sweep","Boolean","Rendering","3D → ritning"],
+ en:["Welcome","Navigate","Commands","Coordinates","Aids","Snaps","Circles","Polylines","Select","Move","Trim","Offset","Mirror","Array","Layers","Linetype","Text","Dimensions","Hatch","Blocks","Layouts","Plot","3D intro","UCS","Solids","Extrude","Sweep","Boolean","Render","3D → drawing"],
+ ar:["مرحبًا","التنقل","الأوامر","الإحداثيات","أدوات الرسم","الالتقاط","الدوائر","المضلعات","التحديد","النقل","القص","الإزاحة","العكس","المصفوفات","الطبقات","نوع الخط","النصوص","الأبعاد","التهشير","الكتل","التخطيط","الطباعة","مقدمة 3D","UCS","المجسمات","البثق","Sweep","الدمج","التصيير","3D إلى رسم"]};
+const LICON=[["NEW"],["ZOOM"],["LINE"],["UNITS"],["DSETTINGS"],["OSNAP"],["CIRCLE"],["PLINE"],["QSELECT","SELECTSIMILAR","MATCHPROP"],["MOVE"],["TRIM"],["OFFSET"],["MIRROR"],["ARRAYRECT","ARRAYPOLAR","ARRAY"],["LAYER"],["MATCHPROP","PROPERTIES","LWEIGHT"],["MTEXT"],["DIMLINEAR"],["HATCH"],["BLOCK"],["LAYOUT"],["PLOT"],["3DORBIT"],["UCS"],["BOX"],["EXTRUDE"],["SWEEP"],["UNION"],["VISUALSTYLES","MATBROWSEROPEN","RENDER"],["VIEWBASE"]];
+const lessonIcon=n=>(LICON[n-1]||[]).map(c=>scIcon(c)).find(Boolean)||null;
+const ARR=()=>lang==="ar"?"←":"→";
+function nextLesson(sc){const seen=seenSet();const o=loadLast();
+ if(o&&o.n&&L[o.n-1]&&unlocked(o.n,sc)&&!(passed(o.n,sc)||skippedQ(o.n)))return o.n;
+ for(const l of L){if(unlocked(l.n,sc)&&!lessonDone(l,sc,seen))return l.n;}
+ for(const l of L){if(!lessonDone(l,sc,seen))return l.n;}return 30;}
+function ringSvg(p,size=46){const r=size/2-4,c=2*Math.PI*r;return `<svg class="nvring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ok)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" dy=".35em" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${Math.round(p*100)}%</text></svg>`;}
+const ISOCUBE=`<svg class="iso" viewBox="0 0 120 120" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" aria-hidden="true"><path d="M60 14 102 38v46L60 108 18 84V38z" fill="rgba(255,255,255,.08)"/><path d="M18 38 60 62l42-24M60 62v46"/><path d="M39 26l42 24M81 26 39 50" stroke-dasharray="3 4" opacity=".6"/><circle cx="60" cy="62" r="3" fill="#fff"/></svg>`;
+
+function introView(){
+ app.className="nv";markActive();badgeCheck(true);
+ const sc=loadScores(),d=doneCount(sc),n=nextLesson(sc),l=L[n-1],started=d>0||!!loadLast();
+ const o=loadLast();const y=(o&&o.n===n&&o.y)||0;
+ app.innerHTML=`<section class="ihero">${ISOCUBE}<h1>${N("h")}</h1><p>${N("p")}</p><div class="ichips">${N("c").map(x=>`<span>${x}</span>`).join("")}</div></section>
+ <a class="icont contcard" href="#lektion-${n}" data-y="${y}">${ringSvg(d/30)}<span><small>${started?N("cont"):N("start")}</small><b>${U("lesson")} ${n} · ${esc(T(l.title))}</b></span><span class="go">${ARR()}</span></a>
+ <a class="igo" href="#lessons">${N("go")} <span>${ARR()}</span></a>
+ ${acctAvailable()&&!USER&&!hadAccount()?`<a class="synccard" href="#account"><span class="ic">☁</span><span><strong>${U("syncCard")}</strong><small>${U("syncCardSub")}</small></span><span class="go">${arrow("next")}</span></a>`:""}
+ <div class="itrio"><a class="isc" href="#shortcuts"><span class="k">⌘</span><b>${N("sc")}</b><small>${N("scs")}</small></a>
+  <a href="#game"><span>⌨️</span><b>${N("game")}</b>${LS.get("cad.gameBest",0)?`<small>🏆 ${LS.get("cad.gameBest",0)}</small>`:""}</a>
+  <button type="button" id="i-cert"><span>🎓</span><b>${N("cert")}</b></button></div>
+ <section class="imods"><b>${N("learn")}</b>${MODULES.map((m,i)=>`<a href="#lessons" style="--c:var(--m${i+1})">${m.id}. ${m[lang]}</a>`).join("")}</section>
+ ${ad()}`;
+ document.getElementById("i-cert").onclick=certSheet;
+ // gentle prompts (Android only), one at a time – same as before
+ const hero=app.querySelector(".ihero");let prompt="";
+ if(NATIVE&&STAT_EEA===true&&statChoice()===null)prompt=`<div class="askcard" id="ask-stat"><p>${U("statAsk")}</p><div class="actions"><button class="btn" data-a="y" type="button">${U("statYes")}</button><button class="btn ghost" data-a="n" type="button">${U("statNo")}</button></div></div>`;
+ else if(NATIVE&&d>=1&&!remCfg().asked&&!remCfg().on)prompt=`<div class="askcard" id="ask-rem"><p>${U("remAsk")}</p><div class="actions"><button class="btn" data-a="y" type="button">${U("remYes")}</button><button class="btn ghost" data-a="n" type="button">${U("remNo")}</button></div></div>`;
+ if(prompt&&hero){app.querySelector(".igo").insertAdjacentHTML("afterend",prompt);
+  const as=document.getElementById("ask-stat");if(as)as.querySelectorAll("button").forEach(b=>b.onclick=async()=>{LS.set("cad.stats",b.dataset.a==="y");await statsApply();as.remove();});
+  const ar=document.getElementById("ask-rem");if(ar)ar.querySelectorAll("button").forEach(b=>b.onclick=async()=>{if(b.dataset.a==="y")await remSet(true,"19:00");else LS.set("cad.reminder",{...remCfg(),asked:true});ar.remove();});}
+}
+
+function lessonsView(){
+ app.className="nv lv";
+ const sc=loadScores(),seen=seenSet(),d=doneCount(sc),cur=nextLesson(sc),S=SHORT[lang]||SHORT.en;
+ const tile=n=>{const l=L[n-1],done=lessonDone(l,sc,seen),open=unlocked(n,sc),ic=lessonIcon(n);
+  const cls=done?"done":n===cur?"cur":open?"":"lock";
+  return `<a class="ltile ${cls}" href="#lektion-${n}" title="${esc(T(l.title))}" aria-label="${U("lesson")} ${n}: ${esc(T(l.title))}${open?"":" 🔒"}"><span class="n">${n}</span>${done?'<span class="ck">✓</span>':open?"":'<span class="ck">🔒</span>'}${ic?`<img src="${ic}" alt="">`:'<span class="ph">◻︎</span>'}<span class="lb">${esc(S[n-1])}</span></a>`;};
+ const bands=MODULES.map((m,k)=>{const ids=[];for(let n=m.from;n<=m.to;n++)ids.push(n);const dn=ids.filter(n=>lessonDone(L[n-1],sc,seen)).length;
+  return `<section class="lband" style="--mc:var(--m${k+1})"><div class="lbt"><i>${m.id}</i>${m[lang]}<small>${dn}/${ids.length}</small></div><div class="lbrow">${ids.map(tile).join("")}</div></section>`;}).join("");
+ app.innerHTML=`<div class="lhd2"><h1>${N("lt")}</h1><div class="lpb"><i style="width:${d/30*100}%"></i></div><small>${fill(N("prog"),{d})}</small></div>
+ <a class="mscrow" href="#shortcuts"><span class="i">⌘</span><span><b>${N("sc")}</b><small>${N("scs")}</small></span><span class="go">${ARR()}</span></a>
+ <div class="bands">${bands}</div>
+ <div class="lfoot2"><button type="button" class="fin" id="l-cert">🎓 ${N("certB")}</button><a class="spr" href="#game">⌨️ ${N("sprint")}</a></div>`;
+ document.getElementById("l-cert").onclick=certSheet;
+}
+
+function certSheet(){
+ const old=document.getElementById("certsheet");if(old)old.remove();
+ const sc=loadScores(),d=doneCount(sc),fin=LS.get("cad.final",null),n=nextLesson(sc);
+ const step=fin&&fin.pass?3:d>=30||teacher?2:1;
+ const btn=step===3?`<a class="cbtn" href="#certificate">🎓 ${N("cgoC")}</a>`:step===2?`<a class="cbtn" href="#final">${N("cgoF")} ${ARR()}</a>`:`<a class="cbtn" href="#lektion-${n}">${fill(N("cgoL"),{n})} ${ARR()}</a>`;
+ const w=document.createElement("div");w.id="certsheet";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-labelledby","cs-h");
+ w.innerHTML=`<div class="sheetbg" data-x></div><div class="csheet"><div class="grab"></div><button class="cx" type="button" data-x aria-label="${N("close")}">✕</button>
+  <div class="chd"><span class="cic">🎓</span><div><b id="cs-h">${N("ct")}</b><small>${N("cs")}</small></div></div>
+  <ol class="csteps"><li class="${step>1?"ok":"on"}"><i>${step>1?"✓":"1"}</i><div><b>${N("s1")}</b><div class="cmini"><span style="width:${Math.min(d,30)/30*100}%"></span></div><small>${fill(N("s1p"),{d:Math.min(d,30)})}</small></div></li>
+  <li class="${step>2?"ok":step===2?"on":""}"><i>${step>2?"✓":"2"}</i><div><b>${N("s2")}</b><small>${N("s2p")}</small></div></li>
+  <li class="${step===3?"on":""}"><i>3</i><div><b>${N("s3")}</b><small>${N("s3p")}</small></div></li></ol>
+  <div class="cprev"><div class="cp"><span>CADSTART</span><b>${N("cpt")}</b><em>${step===3?esc(LS.get("cad.certname","")||N("cex")):N("cex")}</em><small>AutoCAD 2D &amp; 3D · 30</small></div></div>
+  ${btn}<p class="cnote">${N("cnote")}</p></div>`;
+ document.body.appendChild(w);document.documentElement.style.overflow="hidden";
+ const close=()=>{w.remove();document.documentElement.style.overflow="";document.removeEventListener("keydown",esc1);};
+ const esc1=e=>{if(e.key==="Escape")close();};document.addEventListener("keydown",esc1);
+ w.querySelectorAll("[data-x]").forEach(x=>x.onclick=close);w.querySelector(".cbtn").addEventListener("click",close);
+ setTimeout(()=>w.querySelector(".cbtn").focus({preventScroll:true}),50);
+}
+
+/* Any PDF: a short rewarded video first (Android). The learner chooses to watch; if no ad is available, the PDF downloads anyway. */
+function pdfAdGate(){
+ if(!NATIVE)return Promise.resolve(true);
+ return new Promise(resolve=>{
+  const w=document.createElement("div");w.id="pdfgate";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+  w.innerHTML=`<div class="sheetbg" data-x></div><div class="csheet"><div class="grab"></div><div class="chd"><span class="cic">📄</span><div><b>${N("pdfT")}</b><small>${N("pdfP")}</small></div></div>
+   <button class="cbtn" type="button" id="pg-go">${N("pdfGo")}</button><button class="cno" type="button" data-x>${N("pdfNo")}</button></div>`;
+  document.body.appendChild(w);
+  const done=v=>{w.remove();resolve(v);};
+  w.querySelectorAll("[data-x]").forEach(x=>x.onclick=()=>done(false));
+  document.getElementById("pg-go").onclick=async()=>{w.remove();
+   try{const ok=await showRewardedAd();if(!ok)toast(N("pdfDone"));resolve(ok);}
+   catch(e){resolve(true);} // no ad available – don't block the PDF
+  };
+ });
+}
+const _makePdf=makePdf;makePdf=async function(l){if(await pdfAdGate())return _makePdf(l);};
+const _makeShortcutsPdf=makeShortcutsPdf;makeShortcutsPdf=async function(){if(await pdfAdGate())return _makeShortcutsPdf();};
+const _deliverFile=deliverFile;deliverFile=async function(blob,fname){if(/\.pdf$/i.test(fname)&&!(await pdfAdGate()))return;return _deliverFile(blob,fname);};
+
+home=introView;
+const _route3=route;
+route=function(){
+ if(location.hash==="#lessons"){
+  if(GAME){clearInterval(GAME.timer);GAME=null;}
+  lessonsView();acctBadge();document.documentElement.lang=lang;document.documentElement.dir=LANGS[lang].dir;
+  document.getElementById("lang-flag").textContent=LANGS[lang].flag;document.getElementById("lang-code").textContent=LANGS[lang].code;
+  document.querySelectorAll("#lang-menu button").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===lang));document.getElementById("foot").textContent=U("foot");
+  trackScreen("lessons");return;
+ }
+ _route3();
+};
 
 /* ======================= ROUTER ======================= */
 function route(){
