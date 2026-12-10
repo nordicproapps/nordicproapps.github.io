@@ -5906,10 +5906,21 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 async function signIn(){
  const f=await fbLoad();
  if(NATIVE){
-  // Android: sign in on Google's own sign-in page in Chrome (signInViaBrowser).
-  // This does not depend on Google sign-in inside the app, which failed on the
-  // version installed from Google Play.
-  const tok=await signInViaBrowser();
+  // Android: Google's own account picker inside the app (Credential Manager), then the
+  // classic Google Sign-In picker. Only if both fail: Google's sign-in page in Chrome.
+  // (The Play app-signing key's SHA-1 is now registered, which the in-app pickers need.)
+  const FA=plug("FirebaseAuthentication");let r=null;
+  try{r=await FA.signInWithGoogle({useCredentialManager:true});}
+  catch(e1){
+   console.warn("Credential Manager failed, trying classic Google Sign-In:",e1);
+   try{r=await FA.signInWithGoogle({useCredentialManager:false});}
+   catch(e2){
+    if(/12501|sign_in_cancelled|canceled by user|cancelled by user/i.test(String((e2&&(e2.code||e2.message))||e2)))throw Object.assign(new Error("cancelled"),{code:"cancelled"});
+    console.warn("Classic Google Sign-In failed, using the browser:",e2);
+   }
+  }
+  let tok=r&&r.credential&&r.credential.idToken;
+  if(!tok)tok=await signInViaBrowser();
   const cred=f.AU.GoogleAuthProvider.credential(tok);
   await f.AU.signInWithCredential(f.auth,cred);
  }else{
