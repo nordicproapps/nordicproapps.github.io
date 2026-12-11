@@ -362,7 +362,10 @@ main.tv{gap:12px;padding-block:14px 28px}
 .dnext{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;text-decoration:none}
 .exfig{margin:8px 0 16px;background:#fff;border:1px solid var(--line);border-radius:14px;aspect-ratio:4/3;padding:6px}
 .exfig svg{display:block;width:100%;height:100%}
-.exsteps{padding-inline-start:1.3em;display:grid;gap:8px}.exsheet h2{margin-top:6px}
+.exsteps{padding-inline-start:1.3em;display:grid;gap:8px}
+.excard.locked{border-style:solid;opacity:.75}.excard .exth{position:relative}.excard .lk{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.7);font-size:1.4rem}.excard.locked .exth svg{filter:blur(1.5px) grayscale(1)}
+.exlock{position:relative}.exfig.blur svg{filter:blur(4px) grayscale(.6);opacity:.55}.lkbig{position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem}
+.exlockbar{display:grid;gap:6px;margin:4px 0 14px}.exlockbar .bar{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.exlockbar .bar span{display:block;height:100%;background:var(--ok)}.exsheet h2{margin-top:6px}
 
 @media (prefers-reduced-motion:reduce){.welcome,.welcome.out,.spin{animation:none}}
 .sccard{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--m2) 30%,var(--line));box-shadow:0 14px 34px -24px color-mix(in srgb,var(--m2) 80%,transparent)}
@@ -7046,17 +7049,18 @@ const V2={
  sv:{search:"Sök lektion eller kortkommando…",none:"Inget hittades.",lessonsN:"{n} lektioner",done:"Klart ✓",tema:"Tema",back:"Alla teman",ofN:"{d} av {n} klara",quiz:"Quiz",quizOk:"Quiz ✓",next:"Fortsätt med lektion {n}",again:"Repetera temat",ex:"Övning",exSub:"Rita själv i AutoCAD",exPdf:"Ladda ner övningen (PDF)",exSteps:"Så gör du",exGoal:"Rita figuren med exakta mått.",lessonsH:"Lektioner",scH:"Kortkommandon",
   desc:["Gränssnittet, navigering, kommandon och koordinater.","Linjer, cirklar, polylinjer och att markera rätt.","Flytta, trimma, offset, spegla och mönster.","Lager, text, mått, skraffering och block.","Layouter och utskrift i rätt skala.","Från 3D-solider till färdiga ritningar."],
   noAds:"Ta bort annonser",noAdsSub:"Engångsköp – inga annonser, PDF direkt och alla lektioner utan video.",noAdsBtn:"Köp för {p}",restore:"Återställ köp",noAdsOk:"Tack! Annonserna är borta. 🎉",noAdsNone:"Inget köp hittades.",noAdsErr:"Köpet gick inte att slutföra.",adFree:"Annonsfri ✓",orNoAds:"Eller ta bort annonser för alltid ({p})",
-  sotd:"Dagens kortkommando: {k}"},
+  sotd:"Dagens kortkommando: {k}",exLock:"Låses upp när du har klarat alla lektioner i temat",exLockN:"{d} av {n} lektioner klara",exLockGo:"Fortsätt med lektion {n}"},
  en:{search:"Search lessons or shortcuts…",none:"Nothing found.",lessonsN:"{n} lessons",done:"Done ✓",tema:"Theme",back:"All themes",ofN:"{d} of {n} done",quiz:"Quiz",quizOk:"Quiz ✓",next:"Continue with lesson {n}",again:"Review the theme",ex:"Exercise",exSub:"Draw it yourself in AutoCAD",exPdf:"Download the exercise (PDF)",exSteps:"How to do it",exGoal:"Draw the figure with exact dimensions.",lessonsH:"Lessons",scH:"Shortcuts",
   desc:["The interface, navigation, commands and coordinates.","Lines, circles, polylines and selecting the right objects.","Move, trim, offset, mirror and arrays.","Layers, text, dimensions, hatching and blocks.","Layouts and plotting at the right scale.","From 3D solids to finished drawings."],
   noAds:"Remove ads",noAdsSub:"One-time purchase – no ads, instant PDFs and every lesson without videos.",noAdsBtn:"Buy for {p}",restore:"Restore purchase",noAdsOk:"Thank you! The ads are gone. 🎉",noAdsNone:"No purchase found.",noAdsErr:"The purchase could not be completed.",adFree:"Ad-free ✓",orNoAds:"Or remove ads for good ({p})",
-  sotd:"Shortcut of the day: {k}"},
+  sotd:"Shortcut of the day: {k}",exLock:"Unlocks when you have finished every lesson in the theme",exLockN:"{d} of {n} lessons done",exLockGo:"Continue with lesson {n}"},
  ar:{search:"ابحث عن درس أو اختصار…",none:"لا توجد نتائج.",lessonsN:"{n} دروس",done:"✓ مكتمل",tema:"المحور",back:"كل المحاور",ofN:"أنهيت {d} من {n}",quiz:"اختبار",quizOk:"✓ اختبار",next:"تابع الدرس {n}",again:"راجع المحور",ex:"تمرين",exSub:"ارسمه بنفسك في أوتوكاد",exPdf:"نزّل التمرين (PDF)",exSteps:"طريقة العمل",exGoal:"ارسم الشكل بالأبعاد الدقيقة.",lessonsH:"الدروس",scH:"الاختصارات",
   desc:["الواجهة والتنقل والأوامر والإحداثيات.","الخطوط والدوائر والمضلعات والتحديد الصحيح.","النقل والقص والإزاحة والعكس والمصفوفات.","الطبقات والنصوص والأبعاد والتهشير والكتل.","التخطيط والطباعة بالمقياس الصحيح.","من المجسمات ثلاثية الأبعاد إلى رسومات جاهزة."],
   noAds:"إزالة الإعلانات",noAdsSub:"شراء لمرة واحدة – بدون إعلانات، PDF فورًا وكل الدروس بدون فيديو.",noAdsBtn:"اشترِ بـ {p}",restore:"استعادة الشراء",noAdsOk:"شكرًا! اختفت الإعلانات. 🎉",noAdsNone:"لم يُعثر على عملية شراء.",noAdsErr:"تعذّر إتمام الشراء.",adFree:"✓ بدون إعلانات",orNoAds:"أو أزل الإعلانات نهائيًا ({p})",
-  sotd:"اختصار اليوم: {k}"}};
+  sotd:"اختصار اليوم: {k}",exLock:"يُفتح بعد أن تنهي كل دروس المحور",exLockN:"أنهيت {d} من {n} دروس",exLockGo:"تابع الدرس {n}"}};
 const X2=k=>(V2[lang]||V2.en)[k];
 const modLessons=m=>{const a=[];for(let n=m.from;n<=m.to;n++)a.push(n);return a;};
+function exState(k){const m=MODULES[k],ids=modLessons(m),sc=loadScores(),seen=seenSet();const dn=ids.filter(n=>lessonDone(L[n-1],sc,seen)).length;const next=ids.find(n=>!lessonDone(L[n-1],sc,seen));return {open:dn===ids.length||(typeof teacher!=="undefined"&&teacher),dn,n:ids.length,next};}
 const CHEV=`<span class="chev" aria-hidden="true">›</span>`;
 function setChrome(screen){
  acctBadge();document.documentElement.lang=lang;document.documentElement.dir=LANGS[lang].dir;
@@ -7130,7 +7134,7 @@ function themesView(){
  app.className="nv lv tv";
  const sc=loadScores(),seen=seenSet(),d=doneCount(sc),cur=nextLesson(sc);
  const cards=MODULES.map((m,k)=>{const ids=modLessons(m);const dn=ids.filter(n=>lessonDone(L[n-1],sc,seen)).length;const all=dn===ids.length;const has=ids.includes(cur)&&!all;const ic=lessonIcon(m.from);
-  return `<a class="tcard${all?" done":""}${has?" cur":""}" href="#tema-${m.id}" style="--mc:var(--m${k+1})"><span class="num"><i>${m.id}</i>${ic?`<img src="${ic}" alt="">`:""}</span><span class="tx"><b>${m[lang]}</b><small>${fill(X2("lessonsN"),{n:ids.length})} · ✏️ ${X2("ex")}</small><span class="bar"><span style="width:${dn/ids.length*100}%"></span></span></span><span class="st">${all?X2("done"):dn+"/"+ids.length}</span>${CHEV}</a>`;}).join("");
+  return `<a class="tcard${all?" done":""}${has?" cur":""}" href="#tema-${m.id}" style="--mc:var(--m${k+1})"><span class="num"><i>${m.id}</i>${ic?`<img src="${ic}" alt="">`:""}</span><span class="tx"><b>${m[lang]}</b><small>${fill(X2("lessonsN"),{n:ids.length})} · ${exState(k).open?"✏️":"🔒"} ${X2("ex")}</small><span class="bar"><span style="width:${dn/ids.length*100}%"></span></span></span><span class="st">${all?X2("done"):dn+"/"+ids.length}</span>${CHEV}</a>`;}).join("");
  app.innerHTML=`<div class="thd"><h1>${N("lt")}</h1><small>${fill(N("prog"),{d})}</small>${ADFREE&&NATIVE?`<span class="afree">${X2("adFree")}</span>`:""}</div>
  <div class="srch"><input id="t-q" type="search" placeholder="${esc(X2("search"))}" aria-label="${esc(X2("search"))}" autocomplete="off"><div id="t-res" class="srres" hidden></div></div>
  <a class="mscrow" href="#shortcuts"><span class="i">⌘</span><span><b>${N("sc")}</b><small>${N("scs")}</small></span><span class="go">${ARR()}</span></a>
@@ -7153,10 +7157,10 @@ function themeView(id){
  const rows=ids.map(n=>{const l=L[n-1],done=lessonDone(l,sc,seen),open=unlocked(n,sc),ic=lessonIcon(n);
   const cls=done?"done":n===cur?"cur":open?"":"lock";const s=done?"✓":n===cur?"▶":open?"":"🔒";
   return `<a class="drow ${cls}" href="#lektion-${n}">${ic?`<img src="${ic}" alt="">`:`<span class="ph"></span>`}<span class="t"><span class="n">${U("lesson")} ${n}</span><b>${esc(T(l.title))}</b><small>${passed(n,sc)?X2("quizOk"):esc(T(l.sum))}</small></span><span class="s">${s}</span></a>`;}).join("");
- const ex=EXERCISES[k];
+ const ex=EXERCISES[k],es=exState(k);
  app.innerHTML=`<section class="dhero" style="--mc:var(--m${k+1})"><a class="bk" href="#lessons">${lang==="ar"?"→":"←"} ${X2("back")}</a><small>${X2("tema")} ${m.id} / ${MODULES.length}</small><h1>${m[lang]}</h1><p>${X2("desc")[k]}</p><span class="bar"><span style="width:${dn/ids.length*100}%"></span></span><small>${fill(X2("ofN"),{d:dn,n:ids.length})}</small></section>
  <div class="dl">${rows}</div>
- <a class="excard" href="#ovning-${m.id}" style="--mc:var(--m${k+1})"><span class="exth">${exSvg(k,true)}</span><span class="tx"><small>✏️ ${X2("ex")} ${m.id}</small><b>${esc(ex.t[lang]||ex.t.en)}</b><small>${X2("exSub")}</small></span>${CHEV}</a>
+ <a class="excard${es.open?"":" locked"}" href="#ovning-${m.id}" style="--mc:var(--m${k+1})"><span class="exth">${exSvg(k,true)}${es.open?"":'<span class="lk">🔒</span>'}</span><span class="tx"><small>${es.open?"✏️":"🔒"} ${X2("ex")} ${m.id}</small><b>${esc(ex.t[lang]||ex.t.en)}</b><small>${es.open?X2("exSub"):X2("exLock")+" · "+es.dn+"/"+es.n}</small></span>${CHEV}</a>
  <a class="dnext" href="#lektion-${nextHere||ids[0]}"><span>${nextHere?fill(X2("next"),{n:nextHere}):X2("again")}</span><span>${ARR()}</span></a>`;
 }
 
@@ -7217,8 +7221,16 @@ const EXERCISES=[
 ];
 function exerciseView(id){
  const k=MODULES.findIndex(m=>m.id===id);if(k<0){location.hash="lessons";return;}
- const m=MODULES[k],ex=EXERCISES[k],steps=ex.s[lang]||ex.s.en;
+ const m=MODULES[k],ex=EXERCISES[k],steps=ex.s[lang]||ex.s.en,es=exState(k);
  app.className="nv tv";
+ if(!es.open){
+  app.innerHTML=`<div class="crumbs"><a href="#lessons">${X2("back")}</a><span class="muted">/</span><a href="#tema-${m.id}">${m[lang]}</a></div>
+  <article class="sheet exsheet" style="--accent:var(--m${k+1})"><header class="lhead"><span class="eyebrow">🔒 ${X2("ex")} ${m.id} · ${m[lang]}</span><h1>${esc(ex.t[lang]||ex.t.en)}</h1><p>${X2("exLock")}.</p></header>
+  <div class="exlock"><figure class="exfig blur">${exSvg(k,true)}</figure><span class="lkbig">🔒</span></div>
+  <div class="exlockbar"><span class="bar"><span style="width:${es.dn/es.n*100}%"></span></span><b>${fill(X2("exLockN"),{d:es.dn,n:es.n})}</b></div>
+  <div class="actions"><a class="btn" href="#lektion-${es.next}">${fill(X2("exLockGo"),{n:es.next})} ${ARR()}</a></div></article>`;
+  return;
+ }
  app.innerHTML=`<div class="crumbs"><a href="#lessons">${X2("back")}</a><span class="muted">/</span><a href="#tema-${m.id}">${m[lang]}</a></div>
  <article class="sheet exsheet" style="--accent:var(--m${k+1})"><header class="lhead"><span class="eyebrow">✏️ ${X2("ex")} ${m.id} · ${m[lang]}</span><h1>${esc(ex.t[lang]||ex.t.en)}</h1><p>${X2("exGoal")}</p></header>
  <figure class="exfig">${exSvg(k,true)}</figure>
@@ -7227,6 +7239,7 @@ function exerciseView(id){
  document.getElementById("ex-pdf").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await exercisePdf(k);}catch(err){console.warn(err);toast(U("pdfNo"));}finally{b.disabled=false;}};
 }
 async function exercisePdf(k){
+ if(!exState(k).open)return;
  if(!(await pdfAdGate()))return;
  const m=MODULES[k],ex=EXERCISES[k],steps=ex.s[lang]||ex.s.en,rtl=lang==="ar";
  const W=1240,H=1754,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
