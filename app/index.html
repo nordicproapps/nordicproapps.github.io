@@ -326,6 +326,44 @@ main.lv{gap:8px;padding-block:10px 16px}
 .cno{padding:12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 1rem var(--f-body);cursor:pointer}
 .cnote{margin:0;text-align:center;font-size:.72rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.csheet,.sheetbg{animation:none}}
+/* ---- themes, exercises, search, ad-free (Dec 2026) ---- */
+main.tv{gap:12px;padding-block:14px 28px}
+.thd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 4px}.thd h1{font:800 1.5rem var(--f-display);margin:0}.thd small{color:var(--muted);font-weight:600}
+.afree{margin-inline-start:auto;font-size:.75rem;font-weight:700;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:2px 8px}
+.srch input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 1rem var(--f-body)}
+.srch input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.srres{display:flex;flex-direction:column;gap:6px;margin-top:8px}.srres h3{margin:6px 4px 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sr img{width:28px;height:28px;background:#fff;border-radius:7px;padding:2px;flex:none}.sr>span:not(.chev){flex:1;min-width:0}.sr b{display:block;font-size:.95rem}.sr small{display:block;color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srnone{color:var(--muted);text-align:center;margin:10px}
+.chev{flex:none;font-size:1.4rem;line-height:1;color:var(--mc,var(--accent))}
+.tlist{display:flex;flex-direction:column;gap:10px}
+.tcard{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--mc) 14%,var(--paper));border:1px solid color-mix(in srgb,var(--mc) 50%,var(--line));color:var(--ink);text-decoration:none}
+.tcard .num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--mc);position:relative}
+.tcard .num img{width:30px;height:30px;background:#fff;border-radius:8px;padding:3px}
+.tcard .num i{position:absolute;top:-6px;inset-inline-start:-6px;width:20px;height:20px;border-radius:50%;background:var(--paper);color:var(--mc);border:2px solid var(--mc);font:800 .7rem var(--f-body);font-style:normal;display:grid;place-items:center}
+.tcard .tx{flex:1;min-width:0}.tcard b{display:block;font-size:1.05rem}.tcard small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.tcard .bar,.dhero .bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:7px}.tcard .bar span{display:block;height:100%;background:var(--ok)}
+.tcard .st{flex:none;font-size:.8rem;font-weight:700;color:var(--muted)}.tcard.done .st{color:var(--ok)}.tcard.cur{box-shadow:0 0 0 2px var(--accent)}
+.noads{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;border-radius:18px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));background:var(--paper)}
+.noads .ic{font-size:1.6rem}.noads .tx{flex:1;min-width:180px}.noads b{display:block}.noads small{color:var(--muted)}.noads .bt{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}.noads .btn{width:100%}
+.lnk{background:none;border:0;color:var(--accent);font:600 .85rem var(--f-body);cursor:pointer;text-decoration:underline;padding:4px}
+.dhero{border-radius:22px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,var(--mc),color-mix(in srgb,var(--mc) 55%,#000));display:flex;flex-direction:column;gap:5px}
+.dhero .bk{color:#fff;text-decoration:none;font-size:.9rem;opacity:.9;margin-bottom:4px}.dhero small{opacity:.88;font-weight:600}.dhero h1{margin:0;font:800 1.5rem var(--f-display);color:#fff}.dhero p{margin:0;opacity:.92;font-size:.92rem}
+.dhero .bar{background:rgba(255,255,255,.3)}.dhero .bar span{display:block;height:100%;background:#fff}
+.dl{display:flex;flex-direction:column;gap:8px}
+.drow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.drow img,.drow .ph{flex:none;width:34px;height:34px;background:#fff;border-radius:9px;padding:3px;border:1px solid var(--line);box-sizing:border-box}
+.drow .t{flex:1;min-width:0}.drow .n{font:700 .72rem var(--f-mono);color:var(--muted)}.drow b{display:block;font-size:.98rem}.drow small{display:block;color:var(--muted);font-size:.78rem}
+.drow .s{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.drow.done .s{background:var(--ok);color:#fff}.drow.cur{border:2px solid var(--accent)}.drow.cur .s{background:var(--accent);color:#fff}.drow.lock{opacity:.62}.drow.lock img{filter:grayscale(1)}
+.excard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--mc) 10%,var(--paper));border:2px dashed color-mix(in srgb,var(--mc) 60%,var(--line));color:var(--ink);text-decoration:none}
+.excard .exth{flex:none;width:78px;height:60px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}.excard .tx{flex:1;min-width:0}.excard b{display:block}.excard small{display:block;color:var(--muted);font-size:.8rem}
+.dnext{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;text-decoration:none}
+.exfig{margin:8px 0 16px;background:#fff;border:1px solid var(--line);border-radius:14px;aspect-ratio:4/3;padding:6px}
+.exfig svg{display:block;width:100%;height:100%}
+.exsteps{padding-inline-start:1.3em;display:grid;gap:8px}.exsheet h2{margin-top:6px}
+
 @media (prefers-reduced-motion:reduce){.welcome,.welcome.out,.spin{animation:none}}
 .sccard{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid color-mix(in srgb,var(--m2) 30%,var(--line));box-shadow:0 14px 34px -24px color-mix(in srgb,var(--m2) 80%,transparent)}
 .sccard .kb{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--m2),var(--m1));color:#fff;font:700 .95rem/1 var(--f-mono);direction:ltr}
@@ -6996,6 +7034,251 @@ route=function(){
   trackScreen("lessons");return;
  }
  _route3();
+};
+
+/* ======================= THEMES, EXERCISES, SEARCH, AD-FREE, SHORTCUT OF THE DAY (Dec 2026) =======================
+   #lessons    : search + AutoCAD shortcuts + one card per theme (6) + certificate/sprint
+   #tema-n     : the lessons of theme n + its exercise + "continue" button
+   #ovning-n   : exercise drawing for theme n, steps, PDF download
+   Ad-free     : one-time Google Play product "remove_ads" (shown only when Play offers it)
+   Reminder    : the daily notification shows a different AutoCAD shortcut every day */
+const V2={
+ sv:{search:"Sök lektion eller kortkommando…",none:"Inget hittades.",lessonsN:"{n} lektioner",done:"Klart ✓",tema:"Tema",back:"Alla teman",ofN:"{d} av {n} klara",quiz:"Quiz",quizOk:"Quiz ✓",next:"Fortsätt med lektion {n}",again:"Repetera temat",ex:"Övning",exSub:"Rita själv i AutoCAD",exPdf:"Ladda ner övningen (PDF)",exSteps:"Så gör du",exGoal:"Rita figuren med exakta mått.",lessonsH:"Lektioner",scH:"Kortkommandon",
+  desc:["Gränssnittet, navigering, kommandon och koordinater.","Linjer, cirklar, polylinjer och att markera rätt.","Flytta, trimma, offset, spegla och mönster.","Lager, text, mått, skraffering och block.","Layouter och utskrift i rätt skala.","Från 3D-solider till färdiga ritningar."],
+  noAds:"Ta bort annonser",noAdsSub:"Engångsköp – inga annonser, PDF direkt och alla lektioner utan video.",noAdsBtn:"Köp för {p}",restore:"Återställ köp",noAdsOk:"Tack! Annonserna är borta. 🎉",noAdsNone:"Inget köp hittades.",noAdsErr:"Köpet gick inte att slutföra.",adFree:"Annonsfri ✓",orNoAds:"Eller ta bort annonser för alltid ({p})",
+  sotd:"Dagens kortkommando: {k}"},
+ en:{search:"Search lessons or shortcuts…",none:"Nothing found.",lessonsN:"{n} lessons",done:"Done ✓",tema:"Theme",back:"All themes",ofN:"{d} of {n} done",quiz:"Quiz",quizOk:"Quiz ✓",next:"Continue with lesson {n}",again:"Review the theme",ex:"Exercise",exSub:"Draw it yourself in AutoCAD",exPdf:"Download the exercise (PDF)",exSteps:"How to do it",exGoal:"Draw the figure with exact dimensions.",lessonsH:"Lessons",scH:"Shortcuts",
+  desc:["The interface, navigation, commands and coordinates.","Lines, circles, polylines and selecting the right objects.","Move, trim, offset, mirror and arrays.","Layers, text, dimensions, hatching and blocks.","Layouts and plotting at the right scale.","From 3D solids to finished drawings."],
+  noAds:"Remove ads",noAdsSub:"One-time purchase – no ads, instant PDFs and every lesson without videos.",noAdsBtn:"Buy for {p}",restore:"Restore purchase",noAdsOk:"Thank you! The ads are gone. 🎉",noAdsNone:"No purchase found.",noAdsErr:"The purchase could not be completed.",adFree:"Ad-free ✓",orNoAds:"Or remove ads for good ({p})",
+  sotd:"Shortcut of the day: {k}"},
+ ar:{search:"ابحث عن درس أو اختصار…",none:"لا توجد نتائج.",lessonsN:"{n} دروس",done:"✓ مكتمل",tema:"المحور",back:"كل المحاور",ofN:"أنهيت {d} من {n}",quiz:"اختبار",quizOk:"✓ اختبار",next:"تابع الدرس {n}",again:"راجع المحور",ex:"تمرين",exSub:"ارسمه بنفسك في أوتوكاد",exPdf:"نزّل التمرين (PDF)",exSteps:"طريقة العمل",exGoal:"ارسم الشكل بالأبعاد الدقيقة.",lessonsH:"الدروس",scH:"الاختصارات",
+  desc:["الواجهة والتنقل والأوامر والإحداثيات.","الخطوط والدوائر والمضلعات والتحديد الصحيح.","النقل والقص والإزاحة والعكس والمصفوفات.","الطبقات والنصوص والأبعاد والتهشير والكتل.","التخطيط والطباعة بالمقياس الصحيح.","من المجسمات ثلاثية الأبعاد إلى رسومات جاهزة."],
+  noAds:"إزالة الإعلانات",noAdsSub:"شراء لمرة واحدة – بدون إعلانات، PDF فورًا وكل الدروس بدون فيديو.",noAdsBtn:"اشترِ بـ {p}",restore:"استعادة الشراء",noAdsOk:"شكرًا! اختفت الإعلانات. 🎉",noAdsNone:"لم يُعثر على عملية شراء.",noAdsErr:"تعذّر إتمام الشراء.",adFree:"✓ بدون إعلانات",orNoAds:"أو أزل الإعلانات نهائيًا ({p})",
+  sotd:"اختصار اليوم: {k}"}};
+const X2=k=>(V2[lang]||V2.en)[k];
+const modLessons=m=>{const a=[];for(let n=m.from;n<=m.to;n++)a.push(n);return a;};
+const CHEV=`<span class="chev" aria-hidden="true">›</span>`;
+function setChrome(screen){
+ acctBadge();document.documentElement.lang=lang;document.documentElement.dir=LANGS[lang].dir;
+ document.getElementById("lang-flag").textContent=LANGS[lang].flag;document.getElementById("lang-code").textContent=LANGS[lang].code;
+ document.querySelectorAll("#lang-menu button").forEach(b=>b.setAttribute("aria-checked",b.dataset.l===lang));document.getElementById("foot").textContent=U("foot");
+ trackScreen(screen);
+}
+
+/* ---------- ad-free (Google Play one-time product) ---------- */
+const NOADS_ID="remove_ads";
+let ADFREE=!!LS.get("cad.adfree",false),NOADS_PRICE=null;
+const NP=()=>plug("NativePurchases");
+async function noAdsInit(){
+ if(!NATIVE)return;
+ try{const r=await NP().getPurchases({productType:"inapp"});if((r.purchases||[]).some(p=>p.productIdentifier===NOADS_ID&&String(p.purchaseState||"1")==="1"))setAdFree(true,false);}catch(e){console.warn("billing",e);}
+ if(ADFREE)return;
+ try{const r=await NP().getProducts({productIdentifiers:[NOADS_ID],productType:"inapp"});const p=(r.products||[])[0];if(p){NOADS_PRICE=p.priceString||p.price||null;if(/^#(lessons|tema-\d)$/.test(location.hash))route();}}catch(e){console.warn("billing products",e);}
+}
+function setAdFree(on,announce=true){
+ ADFREE=on;LS.set("cad.adfree",on);
+ if(on){try{AdMob&&AdMob.removeBanner();}catch(e){}document.querySelectorAll(".ad").forEach(a=>a.remove());if(announce){toast(X2("noAdsOk"));confetti&&confetti();track("remove_ads",{});}}
+}
+async function buyNoAds(){
+ if(!NATIVE||!NOADS_PRICE)return;
+ try{const t=await NP().purchaseProduct({productIdentifier:NOADS_ID,productType:"inapp",quantity:1});
+  if(t&&(t.productIdentifier===NOADS_ID||t.transactionId)&&String(t.purchaseState||"1")!=="0"){setAdFree(true);route();}}
+ catch(e){if(!isCancel(e))toast(X2("noAdsErr"));}
+}
+async function restoreNoAds(){
+ if(!NATIVE)return;
+ try{await NP().restorePurchases();}catch(e){}
+ const before=ADFREE;await noAdsInit();if(ADFREE&&!before){toast(X2("noAdsOk"));route();}else if(!ADFREE)toast(X2("noAdsNone"));
+}
+function noAdsCard(){
+ if(!NATIVE||ADFREE||!NOADS_PRICE)return "";
+ return `<div class="noads"><span class="ic">🚫</span><span class="tx"><b>${X2("noAds")}</b><small>${X2("noAdsSub")}</small></span><span class="bt"><button class="btn" type="button" data-buy>${fill(X2("noAdsBtn"),{p:esc(NOADS_PRICE)})}</button><button class="lnk" type="button" data-restore>${X2("restore")}</button></span></div>`;
+}
+function wireNoAds(root=document){root.querySelectorAll("[data-buy]").forEach(b=>b.onclick=buyNoAds);root.querySelectorAll("[data-restore]").forEach(b=>b.onclick=restoreNoAds);}
+// ad-free: no banner, no interstitials, rewarded gates pass straight away
+const _ad0=ad;ad=function(){return ADFREE?"":_ad0();};
+const _inter0=showInterstitialAd;showInterstitialAd=async function(){if(ADFREE)return;return _inter0();};
+const _rew0=showRewardedAd;showRewardedAd=async function(){if(ADFREE)return true;return _rew0();};
+const _gate0=pdfAdGate;pdfAdGate=function(){if(ADFREE||!NATIVE)return Promise.resolve(true);
+ const p=_gate0();
+ // offer the purchase inside the "watch a video" sheet
+ setTimeout(()=>{const s=document.querySelector("#pdfgate .csheet");if(s&&NOADS_PRICE&&!s.querySelector("[data-buy]")){const b=document.createElement("button");b.className="cno";b.type="button";b.dataset.buy="1";b.textContent=fill(X2("orNoAds"),{p:NOADS_PRICE});b.onclick=async()=>{const g=document.getElementById("pdfgate");g&&g.querySelector("[data-x]")&&g.querySelector("[data-x]").click();await buyNoAds();};s.appendChild(b);}},30);
+ return p;};
+const _initNative0=initNative;initNative=async function(){
+ if(NATIVE&&ADFREE){document.documentElement.classList.add("native");try{const App=plug("App");App.addListener("backButton",()=>{if(document.getElementById("welcome")){closeWelcome("skip");return;}if(location.hash&&location.hash!=="#")history.back();else App.exitApp();});}catch(e){}noAdsInit();return;}
+ const r=_initNative0();noAdsInit();return r;};
+
+/* ---------- search (lessons + shortcuts) ---------- */
+const fold=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ًͯ-ْ]/g,"");
+function searchRun(q){
+ const v=fold(q.trim());if(v.length<2)return null;
+ const ls=L.filter(l=>fold(T(l.title)+" "+T(l.sum)+" "+(SHORT[lang]||SHORT.en)[l.n-1]).includes(v)).slice(0,8);
+ const sc=[];for(const g of SC_GROUPS)for(const r of g.rows){if(fold(r[0]+" "+r[1]+" "+scDesc(r)).includes(v))sc.push(r);if(sc.length>=8)break;}
+ return {ls,sc};
+}
+function searchHtml(res){
+ if(!res)return "";
+ if(!res.ls.length&&!res.sc.length)return `<p class="srnone">${X2("none")}</p>`;
+ return (res.ls.length?`<h3>${X2("lessonsH")}</h3>`+res.ls.map(l=>{const ic=lessonIcon(l.n);return `<a class="sr" href="#lektion-${l.n}">${ic?`<img src="${ic}" alt="">`:""}<span><b>${l.n}. ${esc(T(l.title))}</b><small>${esc(T(l.sum))}</small></span>${CHEV}</a>`;}).join(""):"")
+  +(res.sc.length?`<h3>${X2("scH")}</h3>`+res.sc.map(r=>{const ic=scIcon(r[1]);return `<a class="sr" href="#shortcuts" data-q="${esc(r[1])}">${ic?`<img src="${ic}" alt="">`:""}<span><b><code>${esc(r[1])}</code>${r[0]?` · ${esc(r[0])}`:""}</b><small>${esc(scDesc(r))}</small></span>${CHEV}</a>`;}).join(""):"");
+}
+let SC_PREFILL="";
+const _shortcuts0=shortcuts;shortcuts=function(){_shortcuts0();if(SC_PREFILL){const q=document.getElementById("sc-q");if(q){q.value=SC_PREFILL;q.oninput();}SC_PREFILL="";}};
+
+/* ---------- #lessons: themes ---------- */
+function themesView(){
+ app.className="nv lv tv";
+ const sc=loadScores(),seen=seenSet(),d=doneCount(sc),cur=nextLesson(sc);
+ const cards=MODULES.map((m,k)=>{const ids=modLessons(m);const dn=ids.filter(n=>lessonDone(L[n-1],sc,seen)).length;const all=dn===ids.length;const has=ids.includes(cur)&&!all;const ic=lessonIcon(m.from);
+  return `<a class="tcard${all?" done":""}${has?" cur":""}" href="#tema-${m.id}" style="--mc:var(--m${k+1})"><span class="num"><i>${m.id}</i>${ic?`<img src="${ic}" alt="">`:""}</span><span class="tx"><b>${m[lang]}</b><small>${fill(X2("lessonsN"),{n:ids.length})} · ✏️ ${X2("ex")}</small><span class="bar"><span style="width:${dn/ids.length*100}%"></span></span></span><span class="st">${all?X2("done"):dn+"/"+ids.length}</span>${CHEV}</a>`;}).join("");
+ app.innerHTML=`<div class="thd"><h1>${N("lt")}</h1><small>${fill(N("prog"),{d})}</small>${ADFREE&&NATIVE?`<span class="afree">${X2("adFree")}</span>`:""}</div>
+ <div class="srch"><input id="t-q" type="search" placeholder="${esc(X2("search"))}" aria-label="${esc(X2("search"))}" autocomplete="off"><div id="t-res" class="srres" hidden></div></div>
+ <a class="mscrow" href="#shortcuts"><span class="i">⌘</span><span><b>${N("sc")}</b><small>${N("scs")}</small></span><span class="go">${ARR()}</span></a>
+ <div class="tlist">${cards}</div>
+ <div class="lfoot2"><button type="button" class="fin" id="l-cert">🎓 ${N("certB")}</button><a class="spr" href="#game">⌨️ ${N("sprint")}</a></div>
+ ${noAdsCard()}`;
+ document.getElementById("l-cert").onclick=certSheet;wireNoAds(app);
+ const q=document.getElementById("t-q"),res=document.getElementById("t-res"),list=app.querySelector(".tlist"),scr=app.querySelector(".mscrow");
+ q.oninput=()=>{const r=searchRun(q.value);res.hidden=!r;list.hidden=!!r;scr.hidden=!!r;res.innerHTML=searchHtml(r);
+  res.querySelectorAll("a[data-q]").forEach(a=>a.addEventListener("click",()=>{SC_PREFILL=a.dataset.q;}));};
+}
+
+/* ---------- #tema-n ---------- */
+function themeView(id){
+ const k=MODULES.findIndex(m=>m.id===id);if(k<0){location.hash="lessons";return;}
+ const m=MODULES[k],ids=modLessons(m),sc=loadScores(),seen=seenSet(),cur=nextLesson(sc);
+ const dn=ids.filter(n=>lessonDone(L[n-1],sc,seen)).length;
+ const nextHere=ids.find(n=>!lessonDone(L[n-1],sc,seen));
+ app.className="nv tv";
+ const rows=ids.map(n=>{const l=L[n-1],done=lessonDone(l,sc,seen),open=unlocked(n,sc),ic=lessonIcon(n);
+  const cls=done?"done":n===cur?"cur":open?"":"lock";const s=done?"✓":n===cur?"▶":open?"":"🔒";
+  return `<a class="drow ${cls}" href="#lektion-${n}">${ic?`<img src="${ic}" alt="">`:`<span class="ph"></span>`}<span class="t"><span class="n">${U("lesson")} ${n}</span><b>${esc(T(l.title))}</b><small>${passed(n,sc)?X2("quizOk"):esc(T(l.sum))}</small></span><span class="s">${s}</span></a>`;}).join("");
+ const ex=EXERCISES[k];
+ app.innerHTML=`<section class="dhero" style="--mc:var(--m${k+1})"><a class="bk" href="#lessons">${lang==="ar"?"→":"←"} ${X2("back")}</a><small>${X2("tema")} ${m.id} / ${MODULES.length}</small><h1>${m[lang]}</h1><p>${X2("desc")[k]}</p><span class="bar"><span style="width:${dn/ids.length*100}%"></span></span><small>${fill(X2("ofN"),{d:dn,n:ids.length})}</small></section>
+ <div class="dl">${rows}</div>
+ <a class="excard" href="#ovning-${m.id}" style="--mc:var(--m${k+1})"><span class="exth">${exSvg(k,true)}</span><span class="tx"><small>✏️ ${X2("ex")} ${m.id}</small><b>${esc(ex.t[lang]||ex.t.en)}</b><small>${X2("exSub")}</small></span>${CHEV}</a>
+ <a class="dnext" href="#lektion-${nextHere||ids[0]}"><span>${nextHere?fill(X2("next"),{n:nextHere}):X2("again")}</span><span>${ARR()}</span></a>`;
+}
+
+/* ---------- exercises: drawings ---------- */
+function exDraw(W,H,body){
+ // drawing coordinates are AutoCAD-like (y up); helpers convert to SVG (y down)
+ const k=Math.max(W,H)/150,P=22*k,Y=y=>H-y,f=v=>+v.toFixed(2);
+ const sw=0.55*k,fs=4.6*k,ah=2.6*k;
+ const o={k,fs,
+  L:pts=>`<polyline points="${pts.map(p=>f(p[0])+","+f(Y(p[1]))).join(" ")}" class="g"/>`,
+  PG:pts=>`<polygon points="${pts.map(p=>f(p[0])+","+f(Y(p[1]))).join(" ")}" class="g"/>`,
+  C:(x,y,r,cls="g")=>`<circle cx="${f(x)}" cy="${f(Y(y))}" r="${f(r)}" class="${cls}"/>`,
+  CL:(x,y,r)=>`<path d="M${f(x-r)} ${f(Y(y))}H${f(x+r)}M${f(x)} ${f(Y(y)-r)}V${f(Y(y)+r)}" class="cl"/>`,
+  T:(x,y,t,s=1,a="middle")=>`<text x="${f(x)}" y="${f(Y(y))}" font-size="${f(fs*s)}" text-anchor="${a}" class="tx">${t}</text>`,
+  dH:(x1,x2,y,off,t)=>{const yy=Y(y)+(-off);const yb=Y(y);return `<path d="M${f(x1)} ${f(yb)}V${f(yy-Math.sign(off)*2*k)}M${f(x2)} ${f(yb)}V${f(yy-Math.sign(off)*2*k)}" class="ext"/><path d="M${f(x1)} ${f(yy)}H${f(x2)}" class="dm"/><path d="M${f(x1)} ${f(yy)}l${f(ah)} ${f(-ah/3)}v${f(ah*2/3)}zM${f(x2)} ${f(yy)}l${f(-ah)} ${f(-ah/3)}v${f(ah*2/3)}z" class="ar"/><text x="${f((x1+x2)/2)}" y="${f(yy-1.4*k)}" font-size="${f(fs)}" text-anchor="middle" class="dt">${t}</text>`;},
+  dV:(y1,y2,x,off,t)=>{const xx=x+off;const a=Y(y1),b=Y(y2);return `<path d="M${f(x)} ${f(a)}H${f(xx+Math.sign(off)*2*k)}M${f(x)} ${f(b)}H${f(xx+Math.sign(off)*2*k)}" class="ext"/><path d="M${f(xx)} ${f(a)}V${f(b)}" class="dm"/><path d="M${f(xx)} ${f(a)}l${f(-ah/3)} ${f(-ah)}h${f(ah*2/3)}zM${f(xx)} ${f(b)}l${f(-ah/3)} ${f(ah)}h${f(ah*2/3)}z" class="ar"/><text transform="translate(${f(xx-1.4*k)} ${f((a+b)/2)}) rotate(-90)" font-size="${f(fs)}" text-anchor="middle" class="dt">${t}</text>`;},
+  dD:(x,y,r,ang,t,len)=>{const c=Math.cos(ang),s=Math.sin(ang);const x1=x+r*c,y1=y+r*s;const L2=(len||12)*k;const x2=x1+L2*c,y2=y1+L2*s;const right=c>=0;const x3=x2+(right?1:-1)*14*k;
+   return `<path d="M${f(x1)} ${f(Y(y1))}L${f(x2)} ${f(Y(y2))}H${f(x3)}" class="dm"/><path d="M${f(x1)} ${f(Y(y1))}l${f(ah*c+ah/3*s)} ${f(-(ah*s)+ah/3*c)}l${f(-2*ah/3*s)} ${f(-2*ah/3*c)}z" class="ar"/><text x="${f(x2+(right?1:-1)*1*k)}" y="${f(Y(y2)-1.2*k)}" font-size="${f(fs)}" text-anchor="${right?"start":"end"}" class="dt">${t}</text>`;}};
+ const inner=body(o);
+ return {vb:`${f(-P)} ${f(-P)} ${f(W+2*P)} ${f(H+2*P)}`,inner,sw,k};
+}
+function exSvg(k,thumb){
+ const d=EXERCISES[k].draw();
+ const css=`.g{fill:none;stroke:#1d2730;stroke-width:${d.sw*1.6}}.hat{fill:url(#hat${k});stroke:#1d2730;stroke-width:${d.sw*1.6}}.cl{fill:none;stroke:#c0392b;stroke-width:${d.sw*.7};stroke-dasharray:${6*d.k} ${2*d.k} ${1*d.k} ${2*d.k}}.ext{stroke:#2C5A80;stroke-width:${d.sw*.6}}.dm{fill:none;stroke:#2C5A80;stroke-width:${d.sw*.7}}.ar{fill:#2C5A80}.dt{fill:#2C5A80;font-family:Arial,Helvetica,sans-serif;font-weight:700}.tx{fill:#1d2730;font-family:Arial,Helvetica,sans-serif;font-weight:700}`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${d.vb}" ${thumb?'width="100%" height="100%"':""} preserveAspectRatio="xMidYMid meet"><defs><style>${css}</style><pattern id="hat${k}" width="${8*d.k}" height="${8*d.k}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V${8*d.k}" stroke="#2C5A80" stroke-width="${d.sw*.6}"/></pattern></defs><rect x="-1e5" y="-1e5" width="2e5" height="2e5" fill="#fff"/>${d.inner}</svg>`;
+}
+const EXERCISES=[
+ {t:{sv:"L-profil med koordinater",en:"L-shape with coordinates",ar:"شكل L بالإحداثيات"},
+  draw:()=>exDraw(120,80,o=>o.PG([[0,0],[120,0],[120,40],[70,40],[70,80],[0,80]])+o.dH(0,120,0,-14,"120")+o.dV(0,80,0,-14,"80")+o.dH(70,120,40,12,"50")+o.dV(0,40,120,14,"40")+o.T(0,0,"0,0",.8,"start").replace('class="tx"','class="tx" dy="'+(6*o.k).toFixed(1)+'"')),
+  s:{sv:["Starta en ny ritning (NEW) och sätt enheter till millimeter (UNITS).","Skriv LINE och börja i punkten 0,0.","Skriv punkterna i tur och ordning: 120,0 → 120,40 → 70,40 → 70,80 → 0,80.","Skriv C och tryck Enter för att stänga figuren.","Kontrollera med DIST att den långa sidan är 120 mm.","Spara ritningen som Ovning1.dwg."],
+   en:["Start a new drawing (NEW) and set units to millimetres (UNITS).","Type LINE and start at the point 0,0.","Enter the points in order: 120,0 → 120,40 → 70,40 → 70,80 → 0,80.","Type C and press Enter to close the shape.","Check with DIST that the long side is 120 mm.","Save the drawing as Exercise1.dwg."],
+   ar:["ابدأ رسمًا جديدًا (NEW) واضبط الوحدات على المليمتر (UNITS).","اكتب LINE وابدأ من النقطة 0,0.","أدخل النقاط بالترتيب: 120,0 ← 120,40 ← 70,40 ← 70,80 ← 0,80.","اكتب C واضغط Enter لإغلاق الشكل.","تحقّق باستخدام DIST أن الضلع الطويل 120 مم.","احفظ الرسم باسم Exercise1.dwg."]}},
+ {t:{sv:"Platta med hål",en:"Plate with holes",ar:"لوح بثقوب"},
+  draw:()=>exDraw(140,90,o=>o.PG([[0,0],[140,0],[140,90],[0,90]])+o.C(70,45,15)+o.CL(70,45,21)+[[15,15],[125,15],[15,75],[125,75]].map(p=>o.C(p[0],p[1],5)+o.CL(p[0],p[1],8)).join("")+o.dH(0,140,0,-14,"140")+o.dV(0,90,0,-14,"90")+o.dH(0,15,90,10,"15")+o.dV(75,90,140,10,"15")+o.dD(70,45,15,Math.PI/4,"Ø30",14)+o.dD(125,15,5,-Math.PI/4,"4× Ø10",17)),
+  s:{sv:["Rita plattan med RECTANG: första hörnet 0,0, andra hörnet 140,90.","Rita det stora hålet med CIRCLE: centrum 70,45, diameter 30 (skriv D).","Rita ett litet hål: CIRCLE med centrum 15,15 och diameter 10.","Kopiera hålet till 125,15, 15,75 och 125,75 med COPY.","Slå på objektsnäpp (F3) och kontrollera centrumpunkterna.","Spara som Ovning2.dwg."],
+   en:["Draw the plate with RECTANG: first corner 0,0, other corner 140,90.","Draw the large hole with CIRCLE: centre 70,45, diameter 30 (type D).","Draw one small hole: CIRCLE with centre 15,15 and diameter 10.","Copy the hole to 125,15, 15,75 and 125,75 with COPY.","Turn on object snap (F3) and check the centre points.","Save as Exercise2.dwg."],
+   ar:["ارسم اللوح بـ RECTANG: الركن الأول 0,0 والركن الآخر 140,90.","ارسم الثقب الكبير بـ CIRCLE: المركز 70,45 والقطر 30 (اكتب D).","ارسم ثقبًا صغيرًا: CIRCLE بمركز 15,15 وقطر 10.","انسخ الثقب إلى 125,15 و15,75 و125,75 باستخدام COPY.","شغّل الالتقاط (F3) وتحقّق من نقاط المراكز.","احفظ باسم Exercise2.dwg."]}},
+ {t:{sv:"Fläns med polär array",en:"Flange with a polar array",ar:"شفة بمصفوفة دائرية"},
+  draw:()=>exDraw(120,120,o=>o.C(60,60,60)+o.C(60,60,20)+o.C(60,60,45,"cl")+o.CL(60,60,66)+[0,1,2,3,4,5].map(i=>{const a=Math.PI/2+i*Math.PI/3;return o.C(60+45*Math.cos(a),60+45*Math.sin(a),6);}).join("")+o.dD(60,60,60,Math.PI/5,"Ø120",14)+o.dD(60,60,20,-Math.PI*0.8,"Ø40",58)+o.dD(60,60,45,Math.PI*0.62,"Ø90",30)+o.dD(60+45*Math.cos(Math.PI/2+Math.PI/3*5),60+45*Math.sin(Math.PI/2+Math.PI/3*5),6,-Math.PI/5,"6× Ø12",26)),
+  s:{sv:["Rita en cirkel med centrum 0,0 och diameter 120.","Använd OFFSET med avståndet 15 inåt – du får hålcirkeln Ø90 (byt den till en streckprickad linjetyp).","Rita centrumhålet: CIRCLE i 0,0 med diameter 40.","Rita ett hål Ø12 där hålcirkeln skär den lodräta centrumlinjen (0,45).","Skriv ARRAYPOLAR, välj hålet, centrum 0,0 och 6 objekt över 360°.","Spara som Ovning3.dwg."],
+   en:["Draw a circle with centre 0,0 and diameter 120.","Use OFFSET with a distance of 15 inwards – you get the Ø90 hole circle (give it a centre linetype).","Draw the centre hole: CIRCLE at 0,0 with diameter 40.","Draw one Ø12 hole where the hole circle meets the vertical centre line (0,45).","Type ARRAYPOLAR, select the hole, centre 0,0 and 6 items over 360°.","Save as Exercise3.dwg."],
+   ar:["ارسم دائرة مركزها 0,0 وقطرها 120.","استخدم OFFSET بمسافة 15 للداخل – تحصل على دائرة الثقوب Ø90 (أعطها نوع خط المحور).","ارسم الثقب المركزي: CIRCLE عند 0,0 بقطر 40.","ارسم ثقبًا Ø12 حيث تتقاطع دائرة الثقوب مع خط المحور الرأسي (0,45).","اكتب ARRAYPOLAR، اختر الثقب، المركز 0,0 و6 عناصر على 360°.","احفظ باسم Exercise3.dwg."]}},
+ {t:{sv:"Planritning av ett rum",en:"Floor plan of a room",ar:"مخطط غرفة"},
+  draw:()=>exDraw(6000,4500,o=>`<polygon points="${[[0,0],[1000,0],[1000,200],[200,200],[200,4300],[5800,4300],[5800,200],[1900,200],[1900,0],[6000,0],[6000,4500],[0,4500]].map(p=>p[0]+","+(4500-p[1])).join(" ")}" class="hat"/>`+o.L([[1000,200],[1000,1100]])+`<path d="M1000 ${4500-1100}A900 900 0 0 1 1900 ${4500-200}" fill="none" stroke="#1d2730" stroke-width="${o.k*.5}" stroke-dasharray="${o.k*3} ${o.k*2}"/>`+o.T(3000,2350,lang==="ar"?"غرفة · 23 م²":lang==="sv"?"RUM · 23 m²":"ROOM · 23 m²",1.1)+o.dH(0,6000,4500,14*o.k,"6000")+o.dV(0,4500,6000,14*o.k,"4500")+o.dH(1000,1900,0,-12*o.k,"900")+o.dV(4300,4500,0,-10*o.k,"200")),
+  s:{sv:["Skapa lagren VÄGG, MÅTT, TEXT och SKRAFF med olika färger (LAYER).","På lagret VÄGG: rita ytterväggen 6000 × 4500 mm med PLINE, och använd OFFSET 200 för innerväggen.","Gör dörröppningen på 900 mm, 1000 mm från vänster hörn, med TRIM.","Rita dörrbladet och svängbågen (ARC) på lagret VÄGG.","Skraffera väggarna med HATCH (ANSI31) på lagret SKRAFF.","Sätt ut måtten med DIMLINEAR och texten RUM · 23 m² med MTEXT."],
+   en:["Create the layers WALL, DIM, TEXT and HATCH in different colours (LAYER).","On WALL: draw the outer wall 6000 × 4500 mm with PLINE, and OFFSET 200 for the inner wall.","Make the 900 mm door opening, 1000 mm from the left corner, with TRIM.","Draw the door leaf and the swing arc (ARC) on WALL.","Hatch the walls with HATCH (ANSI31) on the HATCH layer.","Add the dimensions with DIMLINEAR and the text ROOM · 23 m² with MTEXT."],
+   ar:["أنشئ الطبقات WALL وDIM وTEXT وHATCH بألوان مختلفة (LAYER).","على طبقة WALL: ارسم الجدار الخارجي 6000 × 4500 مم بـ PLINE، واستخدم OFFSET 200 للجدار الداخلي.","افتح الباب بعرض 900 مم على بعد 1000 مم من الزاوية اليسرى باستخدام TRIM.","ارسم ضلفة الباب وقوس الحركة (ARC) على طبقة WALL.","هشّر الجدران بـ HATCH (ANSI31) على طبقة HATCH.","أضف الأبعاد بـ DIMLINEAR والنص «غرفة · 23 م²» بـ MTEXT."]}},
+ {t:{sv:"Ritningsram och namnruta A4",en:"A4 frame and title block",ar:"إطار A4 وجدول العنوان"},
+  draw:()=>exDraw(297,210,o=>o.PG([[0,0],[297,0],[297,210],[0,210]])+o.PG([[10,10],[287,10],[287,200],[10,200]])+o.PG([[107,10],[287,10],[287,42],[107,42]])+o.L([[107,26],[287,26]])+o.L([[207,10],[207,42]])+o.L([[247,10],[247,26]])+o.T(112,32,"CADstart",.8,"start")+o.T(212,32,"NAMN / NAME",.6,"start")+o.T(112,16,"RITNING / DRAWING",.6,"start")+o.T(212,16,"1:50",.7,"start")+o.T(252,16,"A4",.7,"start")+o.dH(0,297,210,14,"297")+o.dV(0,210,0,-14,"210")+o.dH(107,287,0,-12,"180")+o.dV(10,42,297,12,"32")+o.dV(0,10,297,24,"10")),
+  s:{sv:["Klicka på fliken Layout1 och öppna PAGESETUP: välj A4 liggande och en PDF-skrivare.","Rita ramen 10 mm från papperskanten (277 × 190 mm).","Rita namnrutan 180 × 32 mm i nedre högra hörnet och dela den med linjer som på bilden.","Fyll i texterna med MTEXT: ditt namn, ritningens namn, skala 1:50 och A4.","Gör ett visningsfönster (MVIEW) och sätt skalan till 1:50 – lägg in rummet från övning 4.","Skriv ut till PDF med PLOT."],
+   en:["Click the Layout1 tab and open PAGESETUP: choose A4 landscape and a PDF plotter.","Draw the frame 10 mm from the paper edge (277 × 190 mm).","Draw the 180 × 32 mm title block in the lower right corner and divide it with lines as shown.","Fill in the texts with MTEXT: your name, the drawing name, scale 1:50 and A4.","Create a viewport (MVIEW) and set its scale to 1:50 – show the room from exercise 4.","Plot to PDF with PLOT."],
+   ar:["انقر على تبويب Layout1 وافتح PAGESETUP: اختر A4 أفقي وطابعة PDF.","ارسم الإطار على بعد 10 مم من حافة الورقة (277 × 190 مم).","ارسم جدول العنوان 180 × 32 مم في الزاوية السفلية اليمنى وقسّمه بالخطوط كما في الصورة.","املأ النصوص بـ MTEXT: اسمك واسم الرسم والمقياس 1:50 وA4.","أنشئ نافذة عرض (MVIEW) واضبط مقياسها على 1:50 – واعرض الغرفة من التمرين 4.","اطبع إلى PDF باستخدام PLOT."]}},
+ {t:{sv:"Vinkelfäste i 3D",en:"3D angle bracket",ar:"زاوية تثبيت ثلاثية الأبعاد"},
+  draw:()=>exDraw(200,60,o=>o.PG([[0,0],[100,0],[100,60],[0,60]])+o.L([[0,10],[100,10]])+o.C(50,35,8)+o.CL(50,35,12)+o.PG([[140,0],[200,0],[200,10],[200,10],[150,10],[150,60],[140,60]])+o.L([[140,27],[150,27]]).replace('class="g"','class="g" stroke-dasharray="3 2"')+o.L([[140,43],[150,43]]).replace('class="g"','class="g" stroke-dasharray="3 2"')+o.dH(0,100,0,-14,"100")+o.dV(0,60,0,-14,"60")+o.dV(0,10,100,10,"10")+o.dV(0,35,100,22,"35")+o.dD(50,35,8,Math.PI/4,"Ø16",14)+o.dH(140,200,0,-14,"60")+o.dH(140,150,60,10,"10")+o.T(50,-24,"FRONT",.75)+o.T(170,-24,"SIDA / SIDE",.75)),
+  s:{sv:["Byt till arbetsytan 3D Modeling och en isometrisk vy (3DORBIT eller ViewCube).","Rita foten med BOX: hörn 0,0,0, längd 100, bredd 60, höjd 10.","Rita den stående delen med BOX: hörn 0,50,0, längd 100, bredd 10, höjd 60.","Slå ihop delarna med UNION.","Gör hålet: CYLINDER med centrum 50,50,35 roterad längs Y (radie 8, längd 10) och ta bort den med SUBTRACT.","Gör en 2D-ritning med VIEWBASE: front- och sidovy som på bilden."],
+   en:["Switch to the 3D Modeling workspace and an isometric view (3DORBIT or the ViewCube).","Draw the base with BOX: corner 0,0,0, length 100, width 60, height 10.","Draw the upright with BOX: corner 0,50,0, length 100, width 10, height 60.","Join the parts with UNION.","Make the hole: a CYLINDER centred at 50,50,35 along Y (radius 8, length 10), then SUBTRACT it.","Make a 2D drawing with VIEWBASE: front and side view as shown."],
+   ar:["انتقل إلى مساحة العمل 3D Modeling وعرض متساوي القياس (3DORBIT أو ViewCube).","ارسم القاعدة بـ BOX: الركن 0,0,0 والطول 100 والعرض 60 والارتفاع 10.","ارسم الجزء القائم بـ BOX: الركن 0,50,0 والطول 100 والعرض 10 والارتفاع 60.","ادمج الجزأين بـ UNION.","اصنع الثقب: CYLINDER مركزه 50,50,35 على محور Y (نصف قطر 8 وطول 10) ثم احذفه بـ SUBTRACT.","أنشئ رسمًا ثنائي الأبعاد بـ VIEWBASE: منظر أمامي وجانبي كما في الصورة."]}}
+];
+function exerciseView(id){
+ const k=MODULES.findIndex(m=>m.id===id);if(k<0){location.hash="lessons";return;}
+ const m=MODULES[k],ex=EXERCISES[k],steps=ex.s[lang]||ex.s.en;
+ app.className="nv tv";
+ app.innerHTML=`<div class="crumbs"><a href="#lessons">${X2("back")}</a><span class="muted">/</span><a href="#tema-${m.id}">${m[lang]}</a></div>
+ <article class="sheet exsheet" style="--accent:var(--m${k+1})"><header class="lhead"><span class="eyebrow">✏️ ${X2("ex")} ${m.id} · ${m[lang]}</span><h1>${esc(ex.t[lang]||ex.t.en)}</h1><p>${X2("exGoal")}</p></header>
+ <figure class="exfig">${exSvg(k,true)}</figure>
+ <h2>${X2("exSteps")}</h2><ol class="exsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+ <div class="actions"><button class="btn" id="ex-pdf" type="button">📄 ${X2("exPdf")}</button></div></article>`;
+ document.getElementById("ex-pdf").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await exercisePdf(k);}catch(err){console.warn(err);toast(U("pdfNo"));}finally{b.disabled=false;}};
+}
+async function exercisePdf(k){
+ if(!(await pdfAdGate()))return;
+ const m=MODULES[k],ex=EXERCISES[k],steps=ex.s[lang]||ex.s.en,rtl=lang==="ar";
+ const W=1240,H=1754,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+ c.fillStyle="#fff";c.fillRect(0,0,W,H);c.direction=rtl?"rtl":"ltr";c.textAlign=rtl?"right":"left";
+ const X0=rtl?W-90:90,font=(s,w=400)=>`${w} ${s}px Arial, "Noto Naskh Arabic", "Noto Sans Arabic", sans-serif`;
+ c.fillStyle="#56408F";c.font=font(24,700);c.fillText(`CADSTART · ${X2("ex").toUpperCase()} ${m.id} · ${m[lang]}`,X0,110);
+ c.fillStyle="#1d2730";c.font=font(46,800);c.fillText(ex.t[lang]||ex.t.en,X0,170);
+ c.fillStyle="#5b6872";c.font=font(26);c.fillText(X2("exGoal"),X0,215);
+ const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(exSvg(k,false));await img.decode();
+ const bx=90,by=250,bw=W-180,bh=820;const r=Math.min(bw/img.width,bh/img.height)||1;
+ let iw=img.width*r,ih=img.height*r;if(!img.width){iw=bw;ih=bh;}
+ c.strokeStyle="#d5dbe0";c.lineWidth=2;c.strokeRect(bx,by,bw,bh);c.drawImage(img,bx+(bw-iw)/2,by+(bh-ih)/2,iw,ih);
+ let y=by+bh+70;c.fillStyle="#1d2730";c.font=font(32,800);c.fillText(X2("exSteps"),X0,y);y+=50;
+ c.font=font(25);const maxW=W-230;
+ steps.forEach((s,i)=>{const words=s.split(" ");let line="",first=true;const num=(i+1)+".";
+  c.font=font(25,800);c.fillStyle="#2C5A80";c.fillText(num,X0,y);c.font=font(25);c.fillStyle="#1d2730";
+  const tx=rtl?X0-48:X0+48;
+  for(const w of words){const t=line?line+" "+w:w;if(c.measureText(t).width>maxW&&line){c.fillText(line,tx,y);y+=36;line=w;}else line=t;}
+  if(line){c.fillText(line,tx,y);y+=36;}y+=12;});
+ c.fillStyle="#8a96a0";c.font=font(20);c.textAlign="center";c.fillText("CADstart · nordicproapps.github.io/app",W/2,H-60);
+ const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"mm",format:"a4"});d.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
+ await _deliverFile(d.output("blob"),`CADstart-${lang==="sv"?"ovning":"exercise"}-${m.id}.pdf`);track("exercise_pdf",{n:m.id});
+}
+
+/* ---------- daily reminder = shortcut of the day ---------- */
+const SOTD_BASE=7100,SOTD_DAYS=30;
+function sotdList(){const all=[];for(const g of SC_GROUPS)for(const r of g.rows)if(r[0])all.push(r);return all;}
+const _remApply0=remApply;remApply=async function(cfg,ask){
+ if(!NATIVE)return false;const LN=plug("LocalNotifications");
+ try{await LN.cancel({notifications:[{id:REM_ID},...Array.from({length:SOTD_DAYS},(_,i)=>({id:SOTD_BASE+i}))]});}catch(e){}
+ if(!cfg.on)return true;
+ try{let p=await LN.checkPermissions();if(p.display!=="granted"&&ask)p=await LN.requestPermissions();if(p.display!=="granted"){toast(U("remDenied"));return false;}
+  const [h,mi]=cfg.t.split(":").map(Number),list=sotdList(),now=new Date(),day0=Math.floor(now.getTime()/864e5);
+  const notes=[];for(let i=0;i<SOTD_DAYS;i++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,h,mi,0);if(at<=now)continue;
+   const r=list[(day0+i)%list.length];notes.push({id:SOTD_BASE+i,title:fill(X2("sotd"),{k:r[0]+" = "+r[1]}),body:scDesc(r),schedule:{at,allowWhileIdle:true},smallIcon:"ic_stat_cadstart",iconColor:"#2D6AA6"});}
+  await LN.schedule({notifications:notes});return true;}catch(e){console.warn("reminder",e);return false;}
+};
+// keep the next 30 days filled: re-schedule each time the app starts
+if(NATIVE)setTimeout(()=>{const c=remCfg();if(c.on)remApply(c,false);},4000);
+
+/* ---------- router ---------- */
+const _route4=route;
+route=function(){
+ const h=location.hash;let mm;
+ if(h==="#lessons"||(mm=h.match(/^#tema-(\d+)$/))||(mm=h.match(/^#ovning-(\d+)$/))){
+  if(GAME){clearInterval(GAME.timer);GAME=null;}
+  if(h==="#lessons"){themesView();setChrome("lessons");}
+  else if(h.startsWith("#tema-")){themeView(+mm[1]);setChrome("theme");}
+  else{exerciseView(+mm[1]);setChrome("exercise");}
+  return;
+ }
+ _route4();
 };
 
 /* ======================= ROUTER ======================= */
