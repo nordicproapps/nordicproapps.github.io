@@ -2020,7 +2020,7 @@ function toast(msg){const t=document.createElement("div");t.className="toast";t.
 /* ======================= ANDROID APP (Capacitor) =======================
    These run only inside the Android app. In a browser NATIVE is false and nothing here is used.
    ADS = real AdMob IDs for CADstart (Nordicpro Apps). Set testing:true while developing to get test ads. */
-const ADS={banner:"ca-app-pub-4754633096090949/8664901498",interstitial:"ca-app-pub-4754633096090949/5711435094",rewarded:"ca-app-pub-4754633096090949/2538476846",testing:false};
+const ADS={banner:"ca-app-pub-3940256099942544/6300978111",interstitial:"ca-app-pub-3940256099942544/1033173712",rewarded:"ca-app-pub-3940256099942544/5224354917",testing:true};
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const plug=n=>{try{return window.Capacitor.registerPlugin(n)}catch(e){return window.Capacitor.Plugins&&window.Capacitor.Plugins[n]}};
 let AdMob=null,interReady=false;
