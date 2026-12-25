@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px)}img{max-width:100%}[hidden]{display:none!important}#buygate .buyl{margin:.4em 0 .8em 1.1em;padding:0;line-height:1.5}#buygate .buyc{display:flex;gap:.6em;align-items:flex-start;margin:.6em 0;font-size:.92em;line-height:1.4;cursor:pointer}#buygate .buyc input{width:1.25em;height:1.25em;flex:none;margin-top:.1em;accent-color:var(--accent)}#buygate .buyn{font-size:.82em;opacity:.75;margin:.2em 0 .9em;line-height:1.4}#buygate .cbtn:disabled{opacity:.45}</style>
 <title>CADstart</title>
 <link rel="canonical" href="https://nordicproapps.github.io/app/">
 <link rel="icon" href="../icon.png">
@@ -310,7 +310,7 @@ main.lv{gap:8px;padding-block:10px 16px}
 .ltile.lock{opacity:.55}.ltile.lock img{filter:grayscale(1)}
 .lfoot2{display:grid;grid-template-columns:2fr 1fr;gap:8px}.lfoot2>*{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;font:700 .95rem var(--f-body);text-decoration:none;cursor:pointer;border:0}
 .lfoot2 .fin{background:color-mix(in srgb,#c9a24a 16%,var(--paper));border:1px solid color-mix(in srgb,#c9a24a 55%,var(--line));color:var(--ink)}.lfoot2 .spr{background:linear-gradient(120deg,#E07A3F,#C2417A);color:#fff}
-#certsheet,#pdfgate{position:fixed;inset:0;z-index:70}
+#certsheet,#pdfgate{position:fixed;inset:0;z-index:70}#buygate{position:fixed;inset:0;z-index:80}#buygate .csheet{max-height:92vh;overflow:auto}
 .sheetbg{position:absolute;inset:0;background:rgba(10,15,20,.55);animation:welIn .2s ease both}
 .csheet{position:absolute;inset:auto 0 0 0;max-width:560px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.25);animation:sheetUp .25s ease both;max-height:92vh;overflow:auto}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
@@ -1448,8 +1448,9 @@ function loadSkips(){try{return JSON.parse(localStorage.getItem("cad.skipped")||
 let SKIPS=loadSkips();
 function saveSkip(n){SKIPS[n]=1;try{localStorage.setItem("cad.skipped",JSON.stringify(SKIPS))}catch(e){}syncPush();}
 const skippedQ=n=>!!SKIPS[n];
+function isFull(){try{return LS.get("cad.adfree",false)===true}catch(e){return false}}
 const FREE_LESSONS=3;
-const unlocked=(n,sc=loadScores())=>teacher||(LOCK_ONLY_IN_APP&&!NATIVE)||n<=FREE_LESSONS||passed(n-1,sc)||skippedQ(n-1)||passed(n,sc)||skippedQ(n)||seen75(n);
+const unlocked=(n,sc=loadScores())=>isFull()||teacher||(LOCK_ONLY_IN_APP&&!NATIVE)||n<=FREE_LESSONS||passed(n-1,sc)||skippedQ(n-1)||passed(n,sc)||skippedQ(n)||seen75(n);
 const fill=(str,o)=>str.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 function wordsOf(v){const x=T(v);return Array.isArray(x)?x.join(" ").split(/\s+/).length:String(x).split(/\s+/).length;}
 function minutes(l){let w=0,tasks=1;for(const b of l.body){if(b[0]==="fig"||b[0]==="shot")continue;if(b[0]==="qa")tasks+=2;w+=wordsOf(b[1]);if(b[0]==="practice")tasks+=T(b[1]).length;}return Math.round((w/120+tasks*8+l.quiz.length*0.7)/5)*5;}
@@ -1822,8 +1823,8 @@ function lesson(n){
  if(!unlocked(n)){
   app.innerHTML=`${crumbs}<article class="sheet"><header class="lhead"><span class="eyebrow">${U("lesson")} ${n} / ${NL}</span><h1>${esc(T(l.title))}</h1><p>${esc(T(l.sum))}</p></header>
    <div class="lockbox"><strong>🔒 ${U("lockedTitle")}</strong><p>${fill(U("lockedText"),{p:n-1})}</p><div class="actions"><a class="btn" href="#lektion-${n-1}">${fill(U("toPrev"),{p:n-1})}</a></div>
-   <p class="note">${U("lockSkipText")}</p><div class="actions"><button class="btn ghost" type="button" id="skip-btn">▶ ${U("watchAd")}</button></div></div></article>${ad()}`;
-  document.getElementById("skip-btn").onclick=()=>skipWithAd(n-1);
+   <p class="note">${U("lockSkipText")}</p><div class="actions"><button class="btn ghost" type="button" id="skip-btn">▶ ${U("watchAd")}</button></div>${(NATIVE&&!ADFREE&&NOADS_PRICE)?`<div class="actions"><button class="btn" type="button" data-buy>🎓 ${fill(X2("lockBuy"),{p:esc(NOADS_PRICE)})}</button></div>`:""}</div></article>${ad()}`;
+  document.getElementById("skip-btn").onclick=()=>skipWithAd(n-1);wireNoAds(app);
   return;
  }
  figN=0;
@@ -2617,19 +2618,19 @@ route=function(){
 const V2={
  sv:{search:"Sök lektion eller kortkommando…",none:"Inget hittades.",lessonsN:"{n} lektioner",done:"Klart ✓",tema:"Tema",back:"Alla teman",ofN:"{d} av {n} klara",quiz:"Quiz",quizOk:"Quiz ✓",next:"Fortsätt med lektion {n}",again:"Repetera temat",ex:"Övning",exSub:"Rita själv i AutoCAD",exPdf:"Ladda ner övningen (PDF)",exSteps:"Så gör du",exGoal:"Rita figuren med exakta mått.",lessonsH:"Lektioner",scH:"Kortkommandon",
   desc:["Gränssnitt, filer, navigering, kommandon, koordinater och objektsnäpp.", "Linjer, cirklar, bågar, polylinjer, markering och mätning.", "Flytta, kopiera, trimma, förskjut, runda, spegla och mönster.", "Lager, egenskaper, block, attribut, Xrefs och städning.", "Text, mått, måttstilar, hänvisningar, skraffering och tabeller.", "Layouter, visningsfönster, mallar, utskrift, villkor och ett 2D-projekt.", "3D-solider, UCS, extrudering, booleska operationer, rendering och ritningar från 3D."],
-  noAds:"Ta bort annonser",noAdsSub:"Engångsköp – inga annonser, PDF direkt och alla lektioner utan video.",noAdsBtn:"Köp för {p}",restore:"Återställ köp",noAdsOk:"Tack! Annonserna är borta. 🎉",noAdsNone:"Inget köp hittades.",noAdsErr:"Köpet gick inte att slutföra.",adFree:"Annonsfri ✓",orNoAds:"Eller ta bort annonser för alltid ({p})",
+  noAds:"Hela kursen utan reklam",noAdsSub:"Engångsköp: alla 75 lektioner och övningar öppna direkt, inga annonser och inga videor. Inget abonnemang.",noAdsBtn:"Köp för {p}",restore:"Återställ köp",noAdsOk:"Tack! Hela kursen är öppen och annonserna är borta. 🎉",noAdsNone:"Inget köp hittades.",noAdsErr:"Köpet gick inte att slutföra.",adFree:"Hela kursen ✓",orNoAds:"Eller öppna hela kursen utan reklam ({p})",buyT:"Köp hela kursen",buyL:"Alla 75 lektioner, quiz och övningar öppna direkt|Inga annonser, inga videor att titta på|PDF och DXF-filer direkt|Engångsköp – inget abonnemang",buyC:"Jag vill få tillgång till hela kursen direkt och förstår att jag då inte har någon ångerrätt på 14 dagar.",buyN:"Du kan prova alla gratis delar först. Om något inte fungerar efter köpet, mejla nordicproapps@hotmail.com så hjälper vi dig.",buyNo:"Avbryt",lockBuy:"Öppna hela kursen direkt ({p})",
   sotd:"Dagens kortkommando: {k}",exLock:"Låses upp när du har klarat alla lektioner i temat",exLockN:"{d} av {n} lektioner klara",exLockGo:"Fortsätt med lektion {n}"},
  en:{search:"Search lessons or shortcuts…",none:"Nothing found.",lessonsN:"{n} lessons",done:"Done ✓",tema:"Theme",back:"All themes",ofN:"{d} of {n} done",quiz:"Quiz",quizOk:"Quiz ✓",next:"Continue with lesson {n}",again:"Review the theme",ex:"Exercise",exSub:"Draw it yourself in AutoCAD",exPdf:"Download the exercise (PDF)",exSteps:"How to do it",exGoal:"Draw the figure with exact dimensions.",lessonsH:"Lessons",scH:"Shortcuts",
   desc:["Interface, files, navigation, commands, coordinates and object snaps.", "Lines, circles, arcs, polylines, selecting and measuring.", "Move, copy, trim, offset, fillet, mirror and arrays.", "Layers, properties, blocks, attributes, Xrefs and cleanup.", "Text, dimensions, dimension styles, leaders, hatching and tables.", "Layouts, viewports, templates, plotting, constraints and a 2D project.", "3D solids, UCS, extrude, Booleans, rendering and drawings from 3D."],
-  noAds:"Remove ads",noAdsSub:"One-time purchase – no ads, instant PDFs and every lesson without videos.",noAdsBtn:"Buy for {p}",restore:"Restore purchase",noAdsOk:"Thank you! The ads are gone. 🎉",noAdsNone:"No purchase found.",noAdsErr:"The purchase could not be completed.",adFree:"Ad-free ✓",orNoAds:"Or remove ads for good ({p})",
+  noAds:"The whole course, ad-free",noAdsSub:"One-time purchase: all 75 lessons and exercises open right away, no ads and no videos. No subscription.",noAdsBtn:"Buy for {p}",restore:"Restore purchase",noAdsOk:"Thank you! The whole course is open and the ads are gone. 🎉",noAdsNone:"No purchase found.",noAdsErr:"The purchase could not be completed.",adFree:"Full course ✓",orNoAds:"Or open the whole course ad-free ({p})",buyT:"Buy the whole course",buyL:"All 75 lessons, quizzes and exercises open right away|No ads, no videos to watch|PDF and DXF files instantly|One-time purchase – no subscription",buyC:"I want access to the whole course right away and understand that I then lose my 14-day right of withdrawal.",buyN:"You can try all the free parts first. If something does not work after the purchase, email nordicproapps@hotmail.com and we will help you.",buyNo:"Cancel",lockBuy:"Open the whole course now ({p})",
   sotd:"Shortcut of the day: {k}",exLock:"Unlocks when you have finished every lesson in the theme",exLockN:"{d} of {n} lessons done",exLockGo:"Continue with lesson {n}"},
  ar:{search:"ابحث عن درس أو اختصار…",none:"لا توجد نتائج.",lessonsN:"{n} دروس",done:"✓ مكتمل",tema:"المحور",back:"كل المحاور",ofN:"أنهيت {d} من {n}",quiz:"اختبار",quizOk:"✓ اختبار",next:"تابع الدرس {n}",again:"راجع المحور",ex:"تمرين",exSub:"ارسمه بنفسك في أوتوكاد",exPdf:"نزّل التمرين (PDF)",exSteps:"طريقة العمل",exGoal:"ارسم الشكل بالأبعاد الدقيقة.",lessonsH:"الدروس",scH:"الاختصارات",
   desc:["الواجهة والملفات والتنقل والأوامر والإحداثيات والتقاط الكائنات.", "الخطوط والدوائر والأقواس والخطوط المتعددة والتحديد والقياس.", "النقل والنسخ والقص والإزاحة والتدوير والعكس والتكرار.", "الطبقات والخصائص والبلوكات والسمات والمراجع الخارجية والتنظيف.", "النصوص والأبعاد وأنماطها وخطوط الإشارة والتهشير والجداول.", "التخطيطات ومنافذ العرض والقوالب والطباعة والقيود ومشروع ثنائي الأبعاد.", "المجسمات وUCS والبثق والعمليات البوليانية والإظهار والرسومات من 3D."],
-  noAds:"إزالة الإعلانات",noAdsSub:"شراء لمرة واحدة – بدون إعلانات، PDF فورًا وكل الدروس بدون فيديو.",noAdsBtn:"اشترِ بـ {p}",restore:"استعادة الشراء",noAdsOk:"شكرًا! اختفت الإعلانات. 🎉",noAdsNone:"لم يُعثر على عملية شراء.",noAdsErr:"تعذّر إتمام الشراء.",adFree:"✓ بدون إعلانات",orNoAds:"أو أزل الإعلانات نهائيًا ({p})",
+  noAds:"الدورة كاملة بدون إعلانات",noAdsSub:"شراء لمرة واحدة: كل الدروس الـ75 والتمارين مفتوحة فورًا، بلا إعلانات ولا فيديوهات. بدون اشتراك.",noAdsBtn:"اشترِ بـ {p}",restore:"استعادة الشراء",noAdsOk:"شكرًا! الدورة كاملة مفتوحة واختفت الإعلانات. 🎉",noAdsNone:"لم يُعثر على عملية شراء.",noAdsErr:"تعذّر إتمام الشراء.",adFree:"✓ الدورة كاملة",orNoAds:"أو افتح الدورة كاملة بدون إعلانات ({p})",buyT:"شراء الدورة كاملة",buyL:"كل الدروس الـ75 والاختبارات والتمارين مفتوحة فورًا|بلا إعلانات ولا فيديوهات للمشاهدة|ملفات PDF وDXF فورًا|شراء لمرة واحدة – بدون اشتراك",buyC:"أريد الوصول إلى الدورة كاملة فورًا وأفهم أنني بذلك أفقد حق الانسحاب خلال 14 يومًا.",buyN:"يمكنك تجربة كل الأجزاء المجانية أولًا. إذا لم يعمل شيء بعد الشراء، راسلنا على nordicproapps@hotmail.com وسنساعدك.",buyNo:"إلغاء",lockBuy:"افتح الدورة كاملة الآن ({p})",
   sotd:"اختصار اليوم: {k}",exLock:"يُفتح بعد أن تنهي كل دروس المحور",exLockN:"أنهيت {d} من {n} دروس",exLockGo:"تابع الدرس {n}"}};
 const X2=k=>(V2[lang]||V2.en)[k];
 const modLessons=m=>{const a=[];for(let n=m.from;n<=m.to;n++)a.push(n);return a;};
-function exState(k){const m=MODULES[k],ids=modLessons(m),sc=loadScores(),seen=seenSet();const dn=ids.filter(n=>lessonDone(L[n-1],sc,seen)).length;const next=ids.find(n=>!lessonDone(L[n-1],sc,seen));return {open:dn===ids.length||(typeof teacher!=="undefined"&&teacher),dn,n:ids.length,next};}
+function exState(k){const m=MODULES[k],ids=modLessons(m),sc=loadScores(),seen=seenSet();const dn=ids.filter(n=>lessonDone(L[n-1],sc,seen)).length;const next=ids.find(n=>!lessonDone(L[n-1],sc,seen));return {open:dn===ids.length||isFull()||(typeof teacher!=="undefined"&&teacher),dn,n:ids.length,next};}
 const CHEV=`<span class="chev" aria-hidden="true">›</span>`;
 function setChrome(screen){
  acctBadge();document.documentElement.lang=lang;document.documentElement.dir=LANGS[lang].dir;
@@ -2639,12 +2640,12 @@ function setChrome(screen){
 }
 
 /* ---------- ad-free (Google Play one-time product) ---------- */
-const NOADS_ID="remove_ads";
+const NOADS_ID="cadstart_full",NOADS_OLD="remove_ads";
 let ADFREE=!!LS.get("cad.adfree",false),NOADS_PRICE=null;
 const NP=()=>plug("NativePurchases");
 async function noAdsInit(){
  if(!NATIVE)return;
- try{const r=await NP().getPurchases({productType:"inapp"});if((r.purchases||[]).some(p=>p.productIdentifier===NOADS_ID&&String(p.purchaseState||"1")==="1"))setAdFree(true,false);}catch(e){console.warn("billing",e);}
+ try{const r=await NP().getPurchases({productType:"inapp"});if((r.purchases||[]).some(p=>(p.productIdentifier===NOADS_ID||p.productIdentifier===NOADS_OLD)&&String(p.purchaseState||"1")==="1"))setAdFree(true,false);}catch(e){console.warn("billing",e);}
  if(ADFREE)return;
  try{const r=await NP().getProducts({productIdentifiers:[NOADS_ID],productType:"inapp"});const p=(r.products||[])[0];if(p){NOADS_PRICE=p.priceString||p.price||null;if(/^#(lessons|tema-\d)$/.test(location.hash))route();}}catch(e){console.warn("billing products",e);}
 }
@@ -2652,8 +2653,26 @@ function setAdFree(on,announce=true){
  ADFREE=on;LS.set("cad.adfree",on);
  if(on){try{AdMob&&AdMob.removeBanner();}catch(e){}document.querySelectorAll(".ad").forEach(a=>a.remove());if(announce){toast(X2("noAdsOk"));confetti&&confetti();track("remove_ads",{});}}
 }
+function buyConsent(){
+ return new Promise(resolve=>{
+  const w=document.createElement("div");w.id="buygate";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
+  const li=X2("buyL").split("|").map(x=>`<li>${esc(x)}</li>`).join("");
+  w.innerHTML=`<div class="sheetbg" data-x></div><div class="csheet"><div class="grab"></div><div class="chd"><span class="cic">🎓</span><div><b>${X2("buyT")}</b><small>${esc(NOADS_PRICE||"")}</small></div></div>
+   <ul class="buyl">${li}</ul>
+   <label class="buyc"><input type="checkbox" id="bg-ok"> <span>${X2("buyC")}</span></label>
+   <p class="buyn">${X2("buyN")}</p>
+   <button class="cbtn" type="button" id="bg-go" disabled>${fill(X2("noAdsBtn"),{p:esc(NOADS_PRICE||"")})}</button><button class="cno" type="button" data-x>${X2("buyNo")}</button></div>`;
+  document.body.appendChild(w);
+  const done=v=>{w.remove();resolve(v);};
+  w.querySelectorAll("[data-x]").forEach(x=>x.onclick=()=>done(false));
+  const ok=document.getElementById("bg-ok"),go=document.getElementById("bg-go");
+  ok.onchange=()=>{go.disabled=!ok.checked;};
+  go.onclick=()=>{if(ok.checked){track("buy_consent",{});done(true);}};
+ });
+}
 async function buyNoAds(){
  if(!NATIVE||!NOADS_PRICE)return;
+ if(!(await buyConsent()))return;
  try{const t=await NP().purchaseProduct({productIdentifier:NOADS_ID,productType:"inapp",quantity:1});
   if(t&&(t.productIdentifier===NOADS_ID||t.transactionId)&&String(t.purchaseState||"1")!=="0"){setAdFree(true);route();}}
  catch(e){if(!isCancel(e))toast(X2("noAdsErr"));}
